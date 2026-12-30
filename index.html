@@ -1604,7 +1604,7 @@ function buildSpell(){
 function revealLevel(n){
   var line = $("l" + n), btn = $("b" + n), m = $("m" + n);
   if (m) m.className = "gm";
-  line.textContent = CONFIG.levelLines[n - 1];
+  line.textContent = CONFIG.loveLines[n - 1];
   line.classList.add("on");
   btn.classList.add("on");
   burst();
