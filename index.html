@@ -453,6 +453,10 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .holdbox.open .hlock{transform:scale(1.15)}
 .holdbox .hbody{max-height:0;overflow:hidden;opacity:0;color:#fff;line-height:2;font-size:.97rem;transition:max-height .5s ease,opacity .45s ease,margin .4s ease}
 .holdbox.open .hbody{max-height:200px;opacity:1;margin-top:14px}
+
+.scard{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(255,246,216,.05);margin:0 0 12px}
+.scard .stext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff;font-size:.95rem;line-height:1.95;pointer-events:none}
+.scard canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}
 </style>
 </head>
 <body>
@@ -1061,15 +1065,8 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
         <p>اخربشي هنا بإيدك.</p>
       </div>
       <div class="panel">
-        <div class="scratchwrap" id="scratchwrap">
-          <div class="scratchtext" id="scratchtext">
-            <img id="scratchphoto" alt="" style="max-width:100%;max-height:100%;border-radius:10px;object-fit:contain">
-            <p style="margin:8px 0 0;font-size:.9rem;color:var(--soft)">الصورة دي لوحدها تستاهل تتعلّق على الحيطة.</p>
-          </div>
-          <canvas id="scratchcv" width="420" height="250"></canvas>
-        </div>
-        <p class="scratchhint">بإيدك، على مهلك.</p>
-      </div>
+        <div id="scratchcards"></div>
+        <button class="cta ghost" id="morecards" type="button" style="margin-top:12px">هات كروت تانية</button>
     </section>
 
     <!-- أماكننا -->
@@ -2598,35 +2595,71 @@ function initFilm(){
 }
 
 /* الاخربشة */
-function initScratch(){
-  var cv = $("scratchcv"); if (!cv) return;
-  var ph = $("scratchphoto");
-  if (ph && CONFIG.photos && CONFIG.photos.length){ ph.src = CONFIG.photos[Math.min(3, CONFIG.photos.length-1)].src; }
-  if (cv.getAttribute("data-ready") === "1") return;
-  cv.setAttribute("data-ready", "1");
+var SCRATCH_LINES = ['بحبك يا أجمل حاجة في أيامي وأحلى أقداري', 'بحبك يا نور عيني وسر فرحتي وانتصاري', 'بحبك يا ضحكة قلبي لما الدنيا تضيق بيا', 'بحبك يا أجمل حلم شوفته وعشت أتمنى ليه', 'بحبك يا نبض روحي ويا كل اللي بتمناه', 'بحبك يا حكاية عمر نفسي أعيشها معاه', 'بحبك يا أول فرحة وآخر حب في حياتي', 'بحبك يا وردة عمري ويا أجمل ألوانه', 'بحبك يا اللي وجودك بيخلّي الحلو في زمانه', 'بحبك يا عيون فيها لقيت راحتي وأماني', 'بحبك يا اللي من غيرك مش عارف أوصف مكاني', 'بحبك يا كل دنيتي ويا أغلى من عيوني', 'بحبك حب لو أكتبه مش هتكفيه سنيني ❤️'];
+var scratchPool = [], scratchAt = 0;
+function scratchNext(){
+  if (!scratchPool.length || scratchAt >= scratchPool.length){
+    scratchPool = SCRATCH_LINES.map(function(_, i){ return i; });
+    for (var k = scratchPool.length - 1; k > 0; k--){
+      var r = Math.floor(Math.random() * (k + 1));
+      var tmp = scratchPool[k]; scratchPool[k] = scratchPool[r]; scratchPool[r] = tmp;
+    }
+    scratchAt = 0;
+  }
+  return SCRATCH_LINES[scratchPool[scratchAt++]];
+}
+function buildScratchCard(){
+  var wrap = document.createElement("div");
+  wrap.className = "scard";
+  var text = document.createElement("div");
+  text.className = "stext";
+  var line = document.createElement("p");
+  line.style.margin = "0";
+  line.textContent = scratchNext();
+  text.appendChild(line);
+  var cv = document.createElement("canvas");
+  cv.width = 420; cv.height = 150;
+  wrap.appendChild(text); wrap.appendChild(cv);
+  return { el: wrap, cv: cv };
+}
+function coverCanvas(cv){
   var ctx = cv.getContext("2d");
   ctx.globalCompositeOperation = "source-over";
-  var w = cv.width, h = cv.height;
-  var grad = ctx.createLinearGradient(0,0,w,h);
-  grad.addColorStop(0,"#cfd3da"); grad.addColorStop(.5,"#9aa1ac"); grad.addColorStop(1,"#e6e9ef");
-  ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
-  ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.font = "16px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("اخربشي", w/2, h/2 + 6);
+  var g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+  g.addColorStop(0, "#cfd3da"); g.addColorStop(.5, "#9aa1ac"); g.addColorStop(1, "#e6e9ef");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "16px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("اخربشي", cv.width/2, cv.height/2 + 6);
   ctx.globalCompositeOperation = "destination-out";
+}
+function wireScratch(cv){
   var down = false, cleared = false;
   function pos(e){
     var r = cv.getBoundingClientRect();
     var cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
     var cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-    return [cx * (w/r.width), cy * (h/r.height)];
+    return [cx * (cv.width / r.width), cy * (cv.height / r.height)];
   }
-  function scratch(e){
-    var p2 = pos(e);
-    ctx.beginPath(); ctx.arc(p2[0], p2[1], 26, 0, Math.PI*2); ctx.fill();
+  function rub(e){
+    var p = pos(e);
+    var ctx = cv.getContext("2d");
+    ctx.beginPath(); ctx.arc(p[0], p[1], 22, 0, Math.PI * 2); ctx.fill();
   }
-  function start(e){ down = true; scratch(e); }
-  function move(e){ if (down){ scratch(e); if (e.cancelable) e.preventDefault(); } }
-  function end(){ if (!down) return; down = false; done(); }
+  function check(){
+    if (cleared) return;
+    var ctx = cv.getContext("2d");
+    var d = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, tot = 0;
+    for (var i = 3; i < d.length; i += 40){ tot++; if (d[i] === 0) clear++; }
+    if (clear / tot > 0.4){
+      cleared = true;
+      cv.style.transition = "opacity .5s ease";
+      cv.style.opacity = "0";
+      setTimeout(function(){ cv.style.display = "none"; }, 500);
+    }
+  }
+  function start(e){ down = true; rub(e); if (e.cancelable) e.preventDefault(); }
+  function move(e){ if (down){ rub(e); if (e.cancelable) e.preventDefault(); } }
+  function end(){ if (!down) return; down = false; check(); }
   if (window.PointerEvent){
     cv.addEventListener("pointerdown", function(e){ start(e); try { cv.setPointerCapture(e.pointerId); } catch(err){} });
     cv.addEventListener("pointermove", move);
@@ -2636,21 +2669,27 @@ function initScratch(){
   cv.addEventListener("mousedown", start);
   cv.addEventListener("mousemove", move);
   window.addEventListener("mouseup", end);
-  cv.addEventListener("touchstart", function(e){ start(e); e.preventDefault(); }, {passive:false});
-  cv.addEventListener("touchmove", function(e){ move(e); }, {passive:false});
+  cv.addEventListener("touchstart", start, {passive:false});
+  cv.addEventListener("touchmove", move, {passive:false});
   cv.addEventListener("touchend", end);
-  function done(){
-    if (cleared) return;
-    try {
-      var d = ctx.getImageData(0,0,w,h).data, clear = 0;
-      for (var i=3;i<d.length;i+=40){ if (d[i] === 0) clear++; }
-      if (clear / (d.length/40) > 0.45){
-        cleared = true;
-        cv.style.transition = "opacity .5s ease"; cv.style.opacity = "0";
-        setTimeout(function(){ cv.style.display = "none"; }, 500);
-      }
-    } catch(err){}
+}
+function dealScratchCards(n){
+  var box = $("scratchcards");
+  if (!box) return;
+  box.innerHTML = "";
+  for (var i = 0; i < n; i++){
+    var card = buildScratchCard();
+    coverCanvas(card.cv);
+    wireScratch(card.cv);
+    box.appendChild(card.el);
   }
+}
+function initScratch(){
+  var box = $("scratchcards");
+  if (!box || box.children.length) return;
+  dealScratchCards(3);
+  var more = $("morecards");
+  if (more) more.addEventListener("click", function(){ dealScratchCards(3); });
 }
 
 /* أماكننا */
