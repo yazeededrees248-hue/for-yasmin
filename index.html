@@ -386,54 +386,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .moonwrap{text-align:center}
 .moonsvg{width:min(190px,52vw);height:auto;filter:drop-shadow(0 0 24px rgba(255,246,216,.28))}
 .moonsay{margin:14px 0 0;color:var(--soft);line-height:1.95;font-size:.95rem}
-var COUPON_NAMES = ['حضن من غير سؤال', 'مكالمة طويلة مهما كنت مشغول', 'يوم كامل على مزاجك', 'طلبك أوصله لحد الباب'];
-var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على فيلم في السينما', 'نقعد على البحر لآخر اليوم', 'نعمل حاجة من غير موبايلات', 'نتعلم حاجة جديدة سوا', 'نحتفل بحاجة صغيرة كأنها كبيرة'];
-
-/* كل حاجة بتتبعت من هنا: الأول للسرفر بتاعنا، وبعده الريلاي، ولو الاتنين مقفلوا بتتحفظ وتتبعت تاني */
-function queueNote(text){
-  try {
-    var q = JSON.parse(localStorage.getItem("pendingNotes") || "[]");
-    q.push({ t: text, at: Date.now() });
-    localStorage.setItem("pendingNotes", JSON.stringify(q.slice(-30)));
-  } catch(e){}
-}
-function flushNotes(){
-  var q;
-  try { q = JSON.parse(localStorage.getItem("pendingNotes") || "[]"); } catch(e){ return; }
-  if (!q.length) return;
-  var keep = [];
-  var left = q.length;
-  q.forEach(function(item){
-    postNote(item.t, function(ok){
-      if (!ok) keep.push(item);
-      left--;
-      if (left === 0){
-        try { localStorage.setItem("pendingNotes", JSON.stringify(keep)); } catch(e){}
-      }
-    }, true);
-  });
-}
-function postNote(text, cb, quiet){
-  var payload = JSON.stringify({ name: visitor || "ياسمين", text: text });
-  var targets = ["/api/note", CONFIG.noteUrl];
-  var i = 0;
-  function next(){
-    if (i >= targets.length){ if (cb) cb(false); return; }
-    var url = targets[i++];
-    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload })
-      .then(function(r){ if (!r.ok) throw new Error("x"); return r.json(); })
-      .then(function(d){ if (!d || d.ok === false) throw new Error("x"); if (cb) cb(true); })
-      .catch(function(){ next(); });
-  }
-  next();
-}
-function sendToHim(text, done){
-  postNote(text, function(ok){
-    if (!ok){ queueNote(text); }
-    if (done) done(ok);
-  });
-}
-
 /* العجلة */
 .wheelbox{text-align:center;transform:none;overflow:hidden}
 .wheellegend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0}
@@ -2798,6 +2750,55 @@ function tellOpen(){
     sendToHim("فتحت الصفحة ♥ (المرة رقم " + n + ")");
   } catch(e){}
 }
+
+var COUPON_NAMES = ['حضن من غير سؤال', 'مكالمة طويلة مهما كنت مشغول', 'يوم كامل على مزاجك', 'طلبك أوصله لحد الباب'];
+var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على فيلم في السينما', 'نقعد على البحر لآخر اليوم', 'نعمل حاجة من غير موبايلات', 'نتعلم حاجة جديدة سوا', 'نحتفل بحاجة صغيرة كأنها كبيرة'];
+
+/* كل حاجة بتتبعت من هنا: الأول للسرفر بتاعنا، وبعده الريلاي، ولو الاتنين مقفلوا بتتحفظ وتتبعت تاني */
+function queueNote(text){
+  try {
+    var q = JSON.parse(localStorage.getItem("pendingNotes") || "[]");
+    q.push({ t: text, at: Date.now() });
+    localStorage.setItem("pendingNotes", JSON.stringify(q.slice(-30)));
+  } catch(e){}
+}
+function flushNotes(){
+  var q;
+  try { q = JSON.parse(localStorage.getItem("pendingNotes") || "[]"); } catch(e){ return; }
+  if (!q.length) return;
+  var keep = [];
+  var left = q.length;
+  q.forEach(function(item){
+    postNote(item.t, function(ok){
+      if (!ok) keep.push(item);
+      left--;
+      if (left === 0){
+        try { localStorage.setItem("pendingNotes", JSON.stringify(keep)); } catch(e){}
+      }
+    }, true);
+  });
+}
+function postNote(text, cb, quiet){
+  var payload = JSON.stringify({ name: visitor || "ياسمين", text: text });
+  var targets = ["/api/note", CONFIG.noteUrl];
+  var i = 0;
+  function next(){
+    if (i >= targets.length){ if (cb) cb(false); return; }
+    var url = targets[i++];
+    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload })
+      .then(function(r){ if (!r.ok) throw new Error("x"); return r.json(); })
+      .then(function(d){ if (!d || d.ok === false) throw new Error("x"); if (cb) cb(true); })
+      .catch(function(){ next(); });
+  }
+  next();
+}
+function sendToHim(text, done){
+  postNote(text, function(ok){
+    if (!ok){ queueNote(text); }
+    if (done) done(ok);
+  });
+}
+
 
 /* ظهور الأقسام + شريط التنقل */
 function observeReveals(){
