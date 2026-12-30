@@ -422,7 +422,7 @@ var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على في
 .filmclose{border:0;border-radius:999px;padding:10px 22px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
 /* الاخربشة */
 .scratchwrap{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,246,216,.06)}
-.scratchtext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;color:#fff;font-size:.98rem;line-height:1.95}
+.scratchtext{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;color:#fff;font-size:.98rem;line-height:1.95}
 .scratchwrap canvas{position:relative;display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
 .scratchhint{margin:10px 0 0;color:var(--dim);font-size:.84rem;text-align:center}
 /* الخريطة */
@@ -2637,10 +2637,21 @@ function initScratch(){
     var p2 = pos(e);
     ctx.beginPath(); ctx.arc(p2[0], p2[1], 26, 0, Math.PI*2); ctx.fill();
   }
-  cv.addEventListener("pointerdown", function(e){ down = true; scratch(e); cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener("pointermove", function(e){ if (down) scratch(e); });
-  cv.addEventListener("pointerup", function(){ down = false; done(); });
-  cv.addEventListener("pointercancel", function(){ down = false; done(); });
+  function start(e){ down = true; scratch(e); }
+  function move(e){ if (down){ scratch(e); if (e.cancelable) e.preventDefault(); } }
+  function end(){ if (!down) return; down = false; done(); }
+  if (window.PointerEvent){
+    cv.addEventListener("pointerdown", function(e){ start(e); try { cv.setPointerCapture(e.pointerId); } catch(err){} });
+    cv.addEventListener("pointermove", move);
+    cv.addEventListener("pointerup", end);
+    cv.addEventListener("pointercancel", end);
+  }
+  cv.addEventListener("mousedown", start);
+  cv.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", end);
+  cv.addEventListener("touchstart", function(e){ start(e); e.preventDefault(); }, {passive:false});
+  cv.addEventListener("touchmove", function(e){ move(e); }, {passive:false});
+  cv.addEventListener("touchend", end);
   function done(){
     if (cleared) return;
     try {
