@@ -995,7 +995,7 @@ function sendToHim(text, done){
         <p>لفي العجلة، واللي تطلع هعمله.</p>
       </div>
       <div class="panel wheelbox">
-        <svg class="wheel" style="display:block;margin:0 auto" id="wheel" viewBox="0 0 200 200" role="img" aria-label="عجلة">
+        <svg class="wheel" style="display:block;margin:0 auto" id="wheelspin" viewBox="0 0 200 200" role="img" aria-label="عجلة">
           <circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.04)" stroke="rgba(246,198,122,.5)" stroke-width="2"/>
             <path d="M100 100 L100.0 8.0 A92 92 0 0 1 179.7 54.0 Z" fill="#ff5f97"/>
             <path d="M100 100 L179.7 54.0 A92 92 0 0 1 179.7 146.0 Z" fill="#d63a72"/>
@@ -2494,7 +2494,7 @@ function initMiss(){
 /* العجلة */
 var WHEEL_PRIZES = ['عشا بره', 'ساعة كلام', 'يوم كامل ليكي', 'فيلم سوا', 'مكالمة الصبح', 'مفاجأة'];
 function initWheel(){
-  var w = $("wheel"); if (!w) return;
+  var w = $("wheelspin"); if (!w) return;
   var legend = $("wheellegend");
   if (legend && !legend.children.length){
     var colors = ["#ff5f97", "#d63a72"];
