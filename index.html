@@ -121,11 +121,13 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 .lettertools .cta{font-size:.94rem;padding:12px}
 
 /* الصور */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.grid .ph{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#2b0f1e;aspect-ratio:3/4;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.grid .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid .ph{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(43,15,30,.9);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.grid .phimg{position:relative;aspect-ratio:3/4;overflow:hidden}
+.grid .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;cursor:pointer}
 .grid .ph:active img{transform:scale(1.04)}
-.grid .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,5,12,.55));pointer-events:none}
+.grid .phimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,5,12,.45));pointer-events:none}
+.grid figcaption{padding:11px 13px 13px;font-size:.87rem;line-height:1.75;color:var(--soft);min-height:3.2em}
 .coming{grid-column:span 2;border:1.5px dashed rgba(255,214,230,.28);border-radius:20px;padding:22px;text-align:center;color:var(--dim);font-size:.92rem;line-height:1.8}
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(12,3,8,.94);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}
 .lightbox.open{opacity:1;pointer-events:auto}
@@ -196,6 +198,16 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 footer{text-align:center;padding:56px 22px 30px;color:var(--dim);font-size:.88rem;line-height:2}
 footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);display:block;margin-bottom:6px}
 
+/* كلام الصفحات القديمة */
+.quotes{margin:0;padding:0;list-style:none}
+.quotes li{padding:13px 0;border-bottom:1px dashed rgba(255,214,230,.16);font-family:"Aref Ruqaa",serif;font-size:1.04rem;line-height:2.05;color:#ffe9f1}
+.quotes li:last-child{border-bottom:0;padding-bottom:4px}
+.finalword{margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(255,214,230,.2);font-family:"Aref Ruqaa",serif;font-size:1.1rem;line-height:2.1;color:var(--gold);white-space:pre-line}
+.letterbox{font-size:1.01rem;line-height:2.15;color:#ffe9f1}
+.letterbox p{margin:0 0 15px}
+.letterbox p:last-child{margin-bottom:0}
+.letterbox .sig{display:block;margin-top:20px;font-family:"Aref Ruqaa",serif;font-size:1.3rem;color:var(--gold)}
+
 /* ظهور تدريجي */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -244,6 +256,8 @@ footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);d
   <nav class="chips" id="chips" aria-label="أقسام">
     <a class="chip" href="#letter">الرسالة</a>
     <a class="chip" href="#photos">صورك</a>
+    <a class="chip" href="#firstpage">كلام صفحتك</a>
+    <a class="chip" href="#newyear">رسالة ٢٠٢٧</a>
     <a class="chip" href="#tree">الشجرة</a>
     <a class="chip" href="#count">العدّاد</a>
     <a class="chip" href="#gift">الهدية</a>
@@ -276,6 +290,29 @@ footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);d
         <p>دوسي على أي صورة تكبّر.</p>
       </div>
       <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- كلام صفحتك -->
+    <section class="blk reveal" id="firstpage">
+      <div class="head">
+        <span class="tag">من صفحتك الأولى</span>
+        <h2>كلام صفحتك</h2>
+        <p>نفس الكلام اللي كان مستنيكي هناك.</p>
+      </div>
+      <div class="panel">
+        <ul class="quotes" id="lovelines"></ul>
+        <p class="finalword" id="lovefinal"></p>
+      </div>
+    </section>
+
+    <!-- رسالة السنة الجديدة -->
+    <section class="blk reveal" id="newyear">
+      <div class="head">
+        <span class="tag">من صفحة ٢٠٢٧</span>
+        <h2>رسالة السنة الجديدة</h2>
+        <p>الرسالة كاملة، مكتوبة هنا كمان لو حبيتي تقريها في أي وقت.</p>
+      </div>
+      <div class="panel letterbox" id="nytext"></div>
     </section>
 
     <!-- الشجرة -->
@@ -772,6 +809,48 @@ var CONFIG = {
     "وجودك جنبي بيخلي كل حاجة أسهل.",
     "كل حاجة حلوة بفكرك فيها.",
     "أنا محظوظ بيكي."
+  ],
+
+  /* كلام صفحة الحب */
+  loveLines: [
+    "قلبي بيدق أسرع كل مرة بشوفك فيها، كأنها أول مرة.",
+    "أنا مش محتاج مناسبة عشان أفتكرك، انتي في بالي على طول.",
+    "ولو رجع بيا الزمن ألف مرة، هختارك في كل مرة.",
+    "لما بتضحكي بحس إن الدنيا بقت أبسط، وكل حاجة ليها طعم تاني.",
+    "وأنا مش عايز من الدنيا حاجة غير إني أفضل جنبك."
+  ],
+
+  loveFinal: "انتي أحلى حاجة حصلتلي في حياتي،\nوأحلى حاجة بتحصل لي كل يوم.\nبحبك وبعشقك، وبتمنى أفضل جنبك للآخر ❤️",
+
+  /* رسالة صفحة السنة الجديدة، زي ما هي */
+  newYearText: [
+    "بصي بقا ينور عيني الكلام ده ليكي بمناسبه السنه الجديده 2027، كل سنه وانتي جوه قلبي، كل سنه واحنا مع بعض ينور عيني 😍❤",
+    "كل سنه وانتي منوره حياتي 💙✨ سنه خلصت حلوه وواحشه، الحمدلله خلصت انتهت بكل حاجه ومش هفتكر منها غير شويه تفاصيل 👌 هتبدا سنه جديده بحياه جديده وكل حاجه هتكون حلوه ان شاء الله عشان انتي معايا 💗",
+    "مهما اختلفنا لي سبب او الآخر اكيد ف ايام بينا مبتتنسيش 😉 مش هقولك غير اني بحمد ربنا انه رزقني بيكي ياحته من قلبي 💗",
+    "انتي مثال ل حاجات كتير حلوه في حياتي فالدينا 💙❤ الطيبه والجدعنه والحب والامان والضحك والفرفشه",
+    "انتي بنوتي و صحبتي وحبيبتي وسندي وضميري وكل حاجه حصلت جربنا، يخليكي ليا يارب وميحرمنيش منك ابدا يامراتي 💗💙",
+    "عايز اقولك اني ربنا بيحبني عشان انتي معايا 😊❤❤",
+    "كل سنه واحنا مع بعض ع الحلاوه والمره 😊❤❤ انتي احله انسانه في الدنيا ياروحي 💚 انتي حبيبتي 💗 وسبب قوتي في الحياه ❤ الحلوه ❤ الحلوه بزياده عشان انتي 💜 معايا 😊❤💙",
+    "ربنا يخليكي يام قلب ابيض زي ماهوه 😊❤❤",
+    "وعايز اقولك انك حد حلو اوي من بره ومن جوه، خليكي كدا علطول الكائن العسل بزياده 💙😍❤",
+    "انتي حياتي ربنا يديمك نعمه في حياتي ❤ ربنا يحميكي واشوفك بخير دايما 😊❤💙",
+    "وربنا يوفقك ف حياتك يارب ويسعدك ويحققلك كل الي بتتمنيه، وربنا يجعلنا في بيت واحد يارب بحلال 💗💗",
+    "العشق ياعني البت الاجدعه البت الفرفوشه العسل بزياده 😂 يارب اشوفك مراتي 💗 بقي كده واسعد انسانه وبخير دايما يارب 😊💗",
+    "وكل سنه وانتي طيبه بمناسبه السنه الجديده 💙❤❤😊",
+    "كل سنه وانتي فرحانه 😊❤ كل سنه وانتي معايا ❤💙 كل سنه واحنا ومتجمعين ع الخير دايما 💚 ربنا يديم الحب مبنا ياغلي حاجه عندي 💜💜",
+    "كل سنه وانتي الضحكه مرسومه ع وشك وابتحلي اكتر واكتر 😊❤💙 ربنا يفرحك دايما ويبسطك 💚❤"
+  ],
+
+  /* تعليق تحت كل صورة، بنفس ترتيب الصور */
+  photoCaptions: [
+    "قعدت أتفرج على الصورة دي كتير قبل ما أرد عليكي.",
+    "الجو كان حلو، بس الصورة دي هي اللي خلتني أفتكر اليوم.",
+    "اللون الأزرق ده بقى المفضل عندي من ساعة الصورة دي.",
+    "شكلك هنا هادي وجد، وأنا عارف إنك مش كده خالص.",
+    "الاستيكرز دي عملتيها بنفسك؟ دي أحلى حاجة في الصورة.",
+    "بحب الصور اللي بتتصوري فيها من غير ما تجهزي نفسك.",
+    "إنتي قايلة سلام، وأنا مش عايز أمشي.",
+    "الصورة دي شبه يوم جميل خلص بسرعة."
   ]
 };
 
@@ -805,6 +884,8 @@ function unlock(){
   app.classList.remove("hidden");
   $("hername").textContent = CONFIG.herName;
   buildPhotos();
+  buildQuotes();
+  buildNewYear();
   buildPrizes();
   startCountdown();
   observeReveals();
@@ -836,20 +917,56 @@ function buildPhotos(){
   var grid = $("grid");
   if (!grid.children.length){
     CONFIG.photos.forEach(function(p, i){
-      var d = document.createElement("div");
-      d.className = "ph";
+      var fig = document.createElement("figure");
+      fig.className = "ph";
+      var box = document.createElement("div");
+      box.className = "phimg";
       var img = document.createElement("img");
       img.src = p.src; img.alt = p.alt || ("صورة " + (i+1));
       img.loading = i < 2 ? "eager" : "lazy";
-      d.appendChild(img);
-      d.addEventListener("click", function(){ openLB(i); });
-      grid.appendChild(d);
+      box.appendChild(img);
+      box.addEventListener("click", function(){ openLB(i); });
+      fig.appendChild(box);
+      var cap = CONFIG.photoCaptions[i];
+      if (cap){
+        var c = document.createElement("figcaption");
+        c.textContent = cap;
+        fig.appendChild(c);
+      }
+      grid.appendChild(fig);
     });
     var c = document.createElement("div");
     c.className = "coming";
     c.textContent = "وفي صور تانية جاية ♥";
     grid.appendChild(c);
   }
+}
+
+/* كلام صفحة الحب */
+function buildQuotes(){
+  var ul = $("lovelines");
+  if (ul.children.length) return;
+  CONFIG.loveLines.forEach(function(t){
+    var li = document.createElement("li");
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+  $("lovefinal").textContent = CONFIG.loveFinal;
+}
+
+/* رسالة السنة الجديدة */
+function buildNewYear(){
+  var box = $("nytext");
+  if (box.children.length) return;
+  CONFIG.newYearText.forEach(function(t){
+    var p = document.createElement("p");
+    p.textContent = t;
+    box.appendChild(p);
+  });
+  var sig = document.createElement("span");
+  sig.className = "sig";
+  sig.textContent = "يزيد";
+  box.appendChild(sig);
 }
 
 /* عارض الصور */
