@@ -21,11 +21,18 @@ module.exports = async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'content-type');
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
+
+  // فحص سريع: الصفحة دي موجودة، والتوكن متسجل ولا لأ
+  if (req.method === 'GET') {
+    res.status(200).json({ ok: true, ready: !!process.env.GH_TOKEN });
+    return;
+  }
+
   if (req.method !== 'POST') { res.status(405).json({ ok: false }); return; }
 
   const token = process.env.GH_TOKEN;
