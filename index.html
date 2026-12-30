@@ -429,22 +429,8 @@ function postNote(text, cb, quiet){
 }
 function sendToHim(text, done){
   postNote(text, function(ok){
-    if (ok){ if (done) done(true); return; }
-    queueNote(text);
-    /* محاولة أخيرة من غير قراءة رد، وبعدها تتشال من الطابور لأنها اتبعتت */
-    try {
-      fetch(CONFIG.noteUrl, {
-        method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify({ name: visitor || "ياسمين", text: text })
-      }).then(function(){
-        var q = [];
-        try { q = JSON.parse(localStorage.getItem("pendingNotes") || "[]"); } catch(e){}
-        q = q.filter(function(x){ return x.t !== text; });
-        try { localStorage.setItem("pendingNotes", JSON.stringify(q)); } catch(e){}
-      }).catch(function(){});
-    } catch(e){}
-    if (done) done(false);
+    if (!ok){ queueNote(text); }
+    if (done) done(ok);
   });
 }
 
@@ -2532,7 +2518,7 @@ function initMiss(){
   b.addEventListener("click", function(){
     b.disabled = true;
     sendToHim("وحشتني ♥ (من الصفحة)", function(ok){
-      toast(ok ? "وصلتله ♥" : "النت واقع شوية، جرّبي تاني.");
+      toast(ok ? "وصلتله ♥" : "النت مش راضي دلوقتي، بس الكلام محفوظ وهيتبعت لوحده.");
       b.disabled = false;
     });
   });
