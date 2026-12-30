@@ -2618,7 +2618,10 @@ function initFilm(){
 /* الاخربشة */
 function initScratch(){
   var cv = $("scratchcv"); if (!cv) return;
+  if (cv.getAttribute("data-ready") === "1") return;
+  cv.setAttribute("data-ready", "1");
   var ctx = cv.getContext("2d");
+  ctx.globalCompositeOperation = "source-over";
   var w = cv.width, h = cv.height;
   var grad = ctx.createLinearGradient(0,0,w,h);
   grad.addColorStop(0,"#cfd3da"); grad.addColorStop(.5,"#9aa1ac"); grad.addColorStop(1,"#e6e9ef");
@@ -2784,7 +2787,7 @@ function observeReveals(){
 }
 
 /* الهدية لازم تشتغل قبل ما الصفحة تتفتح */
-if (document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", initGift); } else { initGift(); }
+if (document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ initGift(); initScratch(); }); } else { initGift(); initScratch(); }
 </script>
 <button class="missbtn" id="missbtn" type="button">وحشتني ♥</button>
 <div class="toast" id="toast"></div>
