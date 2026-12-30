@@ -257,6 +257,15 @@ footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);d
 .nystart .cta{max-width:220px;margin:0 auto}
 .nyhint{margin:10px 0 0;text-align:center;font-size:.85rem;color:var(--dim)}
 
+/* ذكرياتنا */
+.tl{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.tl::before{content:"";position:absolute;top:6px;bottom:6px;right:7px;width:2px;background:linear-gradient(180deg,rgba(246,198,122,.6),rgba(255,95,151,.25))}
+.tl li{position:relative;padding:0 34px 18px 0}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;right:2px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(246,198,122,.16)}
+.tl .d{display:block;font-size:.8rem;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+.tl .t{display:block;font-size:.98rem;line-height:1.85;color:#ffe9f1}
+
 /* الدفتر */
 textarea{width:100%;min-height:130px;font:inherit;font-size:1rem;line-height:1.9;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);outline:none;resize:vertical}
 textarea::placeholder{color:var(--dim)}
@@ -330,6 +339,7 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
     <a class="chip" href="#tree">الشجرة</a>
     <a class="chip" href="#count">العدّاد</a>
     <a class="chip" href="#gift">الهدية</a>
+    <a class="chip" href="#memories">ذكرياتنا</a>
     <a class="chip" href="#heart">قلبك</a>
     <a class="chip" href="#notebook">اكتبيلي</a>
     <a class="chip" href="#sites">المواقع</a>
@@ -545,6 +555,18 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
           <p class="ftext" id="ftext"></p>
           <button class="cta" id="bfin" type="button">شوفي صورنا</button>
         </section>
+      </div>
+    </section>
+
+    <!-- ذكرياتنا -->
+    <section class="blk reveal" id="memories">
+      <div class="head">
+        <span class="tag">سنة كاملة</span>
+        <h2>ذكرياتنا</h2>
+        <p>من أول يوم لحد النهاردة.</p>
+      </div>
+      <div class="panel">
+        <ol class="tl" id="tl"></ol>
       </div>
     </section>
 
@@ -1043,6 +1065,15 @@ var CONFIG = {
   symbols: ["🌹", "❤️", "🌙", "✨"],
   chases: 5,
 
+  /* ذكرياتنا: التواريخ اللي بقت حكايتنا */
+  timeline: [
+    { d: "٨ ديسمبر", t: "أول يوم، واليوم اللي بدأ منه كل حاجة." },
+    { d: "١٠ ديسمبر", t: "عملتلك دفتر تكتبي فيه، وبقى بيت الكلام بينا." },
+    { d: "١٤ ديسمبر", t: "صفحة السنة الجديدة، والرسالة اللي سمعتيها بصوت." },
+    { d: "٣٠ ديسمبر", t: "الصفحة دي، وكل حاجة عملتها مع بعض في مكان واحد." },
+    { d: "١ يناير", t: "أول يوم في سنة جديدة، وأنا معاكي فيها من أول ثانية." }
+  ],
+
   /* الدفتر: نفس السيرفر بتاع صفحتك */
   noteUrl: "https://notes-relay.vercel.app/api/note",
   notesFrom: "من ",
@@ -1054,15 +1085,15 @@ var CONFIG = {
 
   /* تعليق تحت كل صورة، بنفس ترتيب الصور */
   photoCaptions: [
-    "بحب الصورة دي أوي، عيونك فيها بتتكلم أكتر منك.",
-    "كل ما أبص للصورة دي أفتكر إني محظوظ إني كنت معاك في اليوم ده.",
-    "الأزرق ده لونه عليكي حكاية، واقفة كأنك طالعة من فيلم.",
-    "شكلك جد هنا، وأنا عارف إنك بتضحكي من قلبك في نص الكلام.",
-    "الاستيكرز اللي على وشك دي ضحكتني، ومش عايز أمسحها من بالي.",
-    "مش محتاجة تجهزي نفسك، الصورة دي طلعت أحلى من أي حاجة مرتبة.",
-    "واقفة كده كأنك ملكة المكان، وأنا واقف أتفرج ومبسوط.",
-    "الجو حلو في الصورة، بس اللي واقف في النص أحلى بكتير.",
-    "الإيدين اللي رافعة سلام دي أحلى سلام شفته في حياتي."
+    "أول حاجة بحبها فيكي عيونك، وبعدها كل حاجة تانية.",
+    "كل ما أشوف الصورة دي أرجع أقول ربنا حبني.",
+    "الأزرق ده بقى لونه المفضل عندي، وأنا أصلاً مش بحب الأزرق.",
+    "إنتي جميلة وانتي ساكتة، وجمالك بيزيد وانتي بتتكلمي.",
+    "الاستيكرز دي هبلة، وانتي أحلى منها بكتير.",
+    "بحب الصور اللي بتطلع من غير ترتيب، دي بتبان فيها إنتي بجد.",
+    "السلام ده مش سلام، ده حب مرفوع في الهوا.",
+    "لون وشك في الصورة دي مش لون صورة، ده لون حد مرتاح.",
+    "لو الناس شافت الصورة دي هتفهم ليه بسكت وأنا ببصلك."
   ]
 };
 
@@ -1103,6 +1134,7 @@ function unlock(){
   buildPhotos();
   buildQuotes();
   buildNewYear();
+  buildTimeline();
   buildPrizes();
   startCountdown();
   observeReveals();
@@ -1308,6 +1340,21 @@ $("bigheart").addEventListener("click", function(){
   el.textContent = CONFIG.sayings[next];
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 });
+
+/* ذكرياتنا */
+function buildTimeline(){
+  var ol = $("tl");
+  if (ol.children.length) return;
+  CONFIG.timeline.forEach(function(m){
+    var li = document.createElement("li");
+    var d = document.createElement("span");
+    d.className = "d"; d.textContent = m.d;
+    var t = document.createElement("span");
+    t.className = "t"; t.textContent = m.t;
+    li.appendChild(d); li.appendChild(t);
+    ol.appendChild(li);
+  });
+}
 
 /* الدفتر */
 function noteMsg(t, bad){
