@@ -325,6 +325,62 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .lovecard .lvnum{color:var(--warm);font-size:.82rem;letter-spacing:.06em;margin:0 0 10px}
 .lovecard .lvtext{font-size:1.05rem;line-height:2;color:#fff;margin:0;min-height:2.4em}
 .lovecard .lvhint{margin:14px 0 0;color:var(--dim);font-size:.84rem}
+
+/* الهدية اللي قبل الباسورد */
+.gate.pre #lockcard{display:none}
+.giftwrap{display:none;text-align:center;max-width:340px;margin:0 auto}
+.gate.pre .giftwrap{display:block}
+.giftwrap .gbox{width:min(230px,62vw);height:auto;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:giftfloat 3.2s ease-in-out infinite}
+@keyframes giftfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.giftwrap p{color:var(--soft);font-size:.98rem;line-height:1.9;margin:18px 0 0}
+.giftwrap .gribbon{cursor:pointer}
+.gate.pre .giftwrap.opened .gbox{animation:none;transform:scale(1.06);transition:transform .5s ease}
+/* الظروف */
+.envs{display:grid;grid-template-columns:1fr;gap:12px}
+.env{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);padding:16px;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.env .eh{display:flex;align-items:center;gap:12px;font-size:.97rem;color:var(--soft)}
+.env .seal{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fbf,#c9316a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;flex:0 0 auto;transition:transform .45s ease,opacity .45s ease}
+.env .ebody{max-height:0;overflow:hidden;opacity:0;color:var(--dim);line-height:1.95;font-size:.94rem;transition:max-height .5s ease,opacity .45s ease,margin .4s ease}
+.env.open{background:rgba(255,95,151,.1);border-color:rgba(255,95,151,.4)}
+.env.open .eh{color:#fff}
+.env.open .seal{transform:rotate(35deg) scale(.8);opacity:.35}
+.env.open .ebody{max-height:220px;opacity:1;margin-top:12px}
+/* كروت ليه بحبك */
+.flips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.flip{perspective:900px;height:132px;cursor:pointer}
+.flip .fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .f1,.flip .f2{position:absolute;inset:0;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.flip .f1{background:rgba(255,255,255,.04);color:var(--warm);font-size:1.1rem}
+.flip .f2{background:rgba(255,95,151,.14);color:#fff;font-size:.86rem;line-height:1.75;transform:rotateY(180deg)}
+/* حيطة الرسايل */
+.wall{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wnote{flex:0 0 auto;width:calc(50% - 5px);border-radius:12px;background:rgba(255,246,216,.09);border:1px solid rgba(255,214,230,.2);padding:12px 10px;font-size:.84rem;line-height:1.7;color:var(--soft);cursor:pointer;transition:transform .3s ease,background .3s ease}
+.wnote:nth-child(3n){transform:rotate(-2.2deg)}
+.wnote:nth-child(3n+1){transform:rotate(1.8deg)}
+.wnote:nth-child(4n){transform:rotate(-1.2deg)}
+.wnote .wt{display:none}
+.wnote.open{background:rgba(255,95,151,.16);transform:rotate(0) scale(1.02)}
+.wnote.open .wt{display:block;color:#fff}
+.wnote.open .wm{display:none}
+/* الجنينة */
+.garden{margin-top:16px}
+.garden .grow{width:100%;min-height:74px;border:1px dashed rgba(255,214,230,.28);border-radius:14px;background:rgba(255,255,255,.02);display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;padding:10px;cursor:pointer}
+.garden .grow svg{width:26px;height:34px;animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.garden .ghint{margin:8px 0 0;color:var(--dim);font-size:.82rem;text-align:center}
+/* الشهادة */
+.cert{border:2px solid rgba(246,198,122,.55);border-radius:18px;padding:24px 18px;text-align:center;background:linear-gradient(180deg,rgba(255,246,216,.08),rgba(255,95,151,.06))}
+.cert h3{margin:0 0 6px;color:var(--warm);font-size:1.2rem}
+.cert .cname{font-size:1.5rem;color:#fff;margin:10px 0 6px}
+.cert .cline{color:var(--soft);font-size:.9rem;line-height:1.9}
+.cert .cseal{width:78px;height:78px;margin:16px auto 0;border-radius:50%;border:2px dashed rgba(246,198,122,.7);display:flex;align-items:center;justify-content:center;color:var(--warm);font-size:.9rem;transform:rotate(-8deg)}
+/* زرار وحشتني */
+.missbtn{position:fixed;left:14px;bottom:78px;z-index:60;border:0;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#ff5f97,#d63a72);color:#fff;font:inherit;font-size:.9rem;box-shadow:0 12px 26px rgba(0,0,0,.45);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s ease,transform .2s ease}
+.missbtn.show{opacity:1;pointer-events:auto}
+.missbtn:active{transform:scale(.96)}
+.toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:rgba(30,8,20,.94);border:1px solid rgba(255,214,230,.3);color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;z-index:70;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -333,7 +389,26 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 <div class="hearts" id="hearts" aria-hidden="true"></div>
 
 <!-- ===== البوابة ===== -->
-<div class="gate" id="gate">
+<div class="gate pre" id="gate">
+  <div class="giftwrap" id="giftwrap">
+    <svg class="gbox" id="gbox" viewBox="0 0 220 200" role="img" aria-label="علبة هدية">
+      <defs>
+        <linearGradient id="bx1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fbf"/><stop offset="1" stop-color="#c9316a"/></linearGradient>
+        <linearGradient id="bx2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b0"/><stop offset="1" stop-color="#e0a94f"/></linearGradient>
+      </defs>
+      <rect x="30" y="86" width="160" height="96" rx="10" fill="url(#bx1)"/>
+      <rect x="99" y="86" width="22" height="96" fill="url(#bx2)" opacity=".95"/>
+      <rect x="24" y="70" width="172" height="26" rx="8" fill="url(#bx2)"/>
+      <rect x="99" y="70" width="22" height="26" fill="#c9316a" opacity=".55"/>
+      <g class="gribbon" id="gribbon">
+        <path d="M110 70 C88 44 64 44 60 58 C56 72 84 76 110 70 Z" fill="url(#bx2)"/>
+        <path d="M110 70 C132 44 156 44 160 58 C164 72 136 76 110 70 Z" fill="url(#bx2)"/>
+        <circle cx="110" cy="70" r="11" fill="#ff5f97"/>
+      </g>
+      <rect x="30" y="150" width="160" height="6" fill="#8e1f4b" opacity=".25"/>
+    </svg>
+    <p>حاجة صغيرة ليكي… دوسي على الشريط.</p>
+  </div>
   <section class="card" id="lockcard">
     <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
       <path d="M32 56C14 43 7 33 7 23.5 7 16.5 12.4 11 19 11c5 0 9.2 2.7 13 8 3.8-5.3 8-8 13-8 6.6 0 12 5.5 12 12.5C57 33 50 43 32 56z" fill="#ff5f97"/>
@@ -487,6 +562,10 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
           </g>
         </svg>
         <p class="rosesay" id="rosesay">دوسي عليها</p>
+        <div class="garden">
+          <div class="grow" id="grow" role="button" tabindex="0" aria-label="جنينة الورد"></div>
+          <p class="ghint">كل دوسة وردة. خليها جنينة.</p>
+        </div>
       </div>
     </section>
 
@@ -697,6 +776,92 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
           <p class="lvnum" id="lvnum">١ من ٨</p>
           <p class="lvtext" id="lvtext"></p>
           <p class="lvhint">دوسي تكبري</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ظروف على قد المزاج -->
+    <section class="blk reveal" id="envelopes">
+      <div class="head">
+        <span class="tag">ظروف</span>
+        <h2>افتحيها لما</h2>
+        <p>افتحي اللي على قد مزاجك دلوقتي.</p>
+      </div>
+      <div class="panel">
+        <div class="envs" id="envs">
+        <div class="env" tabindex="0"><div class="eh"><span class="seal">♥</span><span>زعلانة</span></div><div class="ebody">اقفلي الموبايل، وخدي نفس، واعرفي إن في حد بيفكر فيكي دلوقتي.</div></div>
+        <div class="env" tabindex="0"><div class="eh"><span class="seal">♥</span><span>فتقديني</span></div><div class="ebody">وأنا كمان. متشغليش بالك، أنا في السكة على طول.</div></div>
+        <div class="env" tabindex="0"><div class="eh"><span class="seal">♥</span><span>صحيتي بدري</span></div><div class="ebody">صباحك حلو. اشربي حاجة سخنة، وابدأي يومك وإنتي مبسوطة.</div></div>
+        <div class="env" tabindex="0"><div class="eh"><span class="seal">♥</span><span>نجحتي في حاجة</span></div><div class="ebody">كنت عارف. إنتي لما تعملي حاجة بتعمليها صح، وأنا فخور بيكي.</div></div>
+        <div class="env" tabindex="0"><div class="eh"><span class="seal">♥</span><span>حاسة إنك لوحدك</span></div><div class="ebody">إنتي مش لوحدك. حتى لو مش شايفة حد، في حد شايلك في باله.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ليه بحبك -->
+    <section class="blk reveal" id="reasons">
+      <div class="head">
+        <span class="tag">عشرة أسباب</span>
+        <h2>ليه بحبك</h2>
+        <p>دوسي على الكارت وشوفي حاجة من اللي بحبها فيكي.</p>
+      </div>
+      <div class="panel">
+        <div class="flips" id="flips">
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">1</div><div class="f2">بتضحكي بطريقة بتخلي اليوم يتظبط.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">2</div><div class="f2">بتفتكري حاجات أنا نسيتها كأنها حصلت امبارح.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">3</div><div class="f2">بتعملي نفسك مش زعلانة وأنا بعرف.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">4</div><div class="f2">بتسمعي لما أحكي، ومش بتستعجلي عليّا.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">5</div><div class="f2">بتقولي رأيك بصراحة، ومش بتزوقي.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">6</div><div class="f2">بتفرحي بحاجة صغيرة زي لو كانت كبيرة.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">7</div><div class="f2">بتخافي عليّا أكتر من نفسك.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">8</div><div class="f2">صوتك بيتغير لما تبقي مبسوطة، وأنا بحس.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">9</div><div class="f2">بتفتحي الموبايل تردي عليّا وإنتي مشغولة.</div></div></div>
+        <div class="flip" tabindex="0"><div class="fi"><div class="f1">10</div><div class="f2">بتفضلي إنتي، من غير أي مجاملة.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حيطة الرسايل -->
+    <section class="blk reveal" id="wall">
+      <div class="head">
+        <span class="tag">رسايل</span>
+        <h2>حيطة الرسايل</h2>
+        <p>فيه رسايل كتير مخبية هنا، دوسي على اللي يجي في إيدك.</p>
+      </div>
+      <div class="panel">
+        <div class="wall" id="wallnotes">
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">إنتي أحلى حاجة حصلت في السنة دي.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">بحب اسمك.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">ضحكتك بتعمل حاجات مش طبيعية.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">لو الدنيا وحشتك، أنا هنا.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">إنتي ذكية أكتر من اللي إنتي فاكراه.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">بحب طريقتك لما بتزعقي.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">عيونك بتحكي قبل ما تتكلمي.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">أنا فخور بيكي، ومش بقولها كتير.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">إنتي مش محتاجة تتغيري.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">بحب الصور اللي بتعمليها وإنتي مش واخدة بالك.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">كل مرة بختارك من جديد.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">إنتي البيت.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">بحب فيكي إنك بتصدقي فيّا.</span></div>
+        <div class="wnote" tabindex="0"><span class="wm">♥</span><span class="wt">ولو رجع بيا الزمن، هختارك تاني.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشهادة -->
+    <section class="blk reveal" id="certificate">
+      <div class="head">
+        <span class="tag">شهادة</span>
+        <h2>شهادة رسمية</h2>
+        <p>خديها سكرين شوت، دي موثقة.</p>
+      </div>
+      <div class="panel">
+        <div class="cert">
+          <h3>شهادة أحسن حبيبة ٢٠٢٧</h3>
+          <p class="cline">تُمنح لـ</p>
+          <p class="cname" id="certname">ياسمين</p>
+          <p class="cline">لأنها بتستاهل كل حاجة حلوة، ومش محتاجة تثبت حاجة لحد.</p>
+          <div class="cseal">٢٠٢٧</div>
         </div>
       </div>
     </section>
@@ -1239,12 +1404,15 @@ function unlock(){
   $("gate").classList.add("hidden");
   var app = $("app");
   app.classList.remove("hidden");
+  if ($("missbtn")) $("missbtn").classList.add("show");
   $("hername").textContent = CONFIG.herName;
+  if ($("certname")) $("certname").textContent = CONFIG.herName;
   playSong();
   $("songbtn").classList.add("on");
   startLevel(1);
   buildPhotos();
   initMoods(); initNums(); initPromises(); initLoves();
+  initGift(); initEnvelopes(); initFlips(); initWall(); initGarden(); initMiss();
   buildQuotes();
   buildNewYear();
   buildTimeline();
@@ -1923,6 +2091,100 @@ function initLoves(){
   card.addEventListener("click", function(){ loveIdx = (loveIdx+1) % LOVES.length; paint(); });
 }
 
+
+/* الهدية اللي قبل الباسورد */
+function initGift(){
+  var g = $("gate"), w = $("giftwrap");
+  if (!g || !w) return;
+  function unwrap(){
+    w.classList.add("opened");
+    setTimeout(function(){
+      g.classList.remove("pre");
+      var who = $("who"); if (who) who.focus();
+    }, 520);
+  }
+  w.addEventListener("click", unwrap);
+  var rib = $("gribbon"); if (rib) rib.addEventListener("click", function(e){ e.stopPropagation(); unwrap(); });
+}
+
+/* الظروف */
+function initEnvelopes(){
+  var cards = document.querySelectorAll("#envs .env");
+  for (var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){ this.classList.toggle("open"); });
+  }
+}
+
+/* ليه بحبك */
+function initFlips(){
+  var cs = document.querySelectorAll("#flips .flip");
+  for (var i=0;i<cs.length;i++){
+    cs[i].addEventListener("click", function(){ this.classList.toggle("on"); });
+  }
+}
+
+/* حيطة الرسايل */
+function initWall(){
+  var ns = document.querySelectorAll("#wallnotes .wnote");
+  for (var i=0;i<ns.length;i++){
+    ns[i].addEventListener("click", function(){
+      var was = this.classList.contains("open");
+      for (var j=0;j<ns.length;j++) ns[j].classList.remove("open");
+      if (!was) this.classList.add("open");
+    });
+  }
+}
+
+/* الجنينة */
+function gardenLoad(){
+  try { return JSON.parse(localStorage.getItem("garden") || "[]"); } catch(e){ return []; }
+}
+function gardenPaint(){
+  var g = $("grow"); if (!g) return;
+  var flowers = gardenLoad();
+  g.innerHTML = "";
+  flowers.forEach(function(f, i){
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 26 34");
+    svg.innerHTML = '<path d="M13 34 L13 16" stroke="#3c8a5f" stroke-width="2"/>' +
+      '<circle cx="13" cy="10" r="6" fill="' + f + '"/>' +
+      '<circle cx="13" cy="10" r="2.4" fill="#fff6d8" opacity=".85"/>';
+    g.appendChild(svg);
+  });
+}
+function initGarden(){
+  var g = $("grow"); if (!g) return;
+  gardenPaint();
+  var palette = ["#ff5f97","#ff9ec7","#ffe07a","#ff8fbf","#f6c67a"];
+  g.addEventListener("click", function(){
+    var f = gardenLoad();
+    if (f.length >= 60) return;
+    f.push(palette[f.length % palette.length]);
+    try { localStorage.setItem("garden", JSON.stringify(f)); } catch(e){}
+    gardenPaint();
+  });
+}
+
+/* وحشتني */
+function toast(t){
+  var el = $("toast"); if (!el) return;
+  el.textContent = t; el.classList.add("on");
+  setTimeout(function(){ el.classList.remove("on"); }, 2600);
+}
+function initMiss(){
+  var b = $("missbtn"); if (!b) return;
+  b.addEventListener("click", function(){
+    b.disabled = true;
+    fetch(CONFIG.noteUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: visitor || "ياسمين", text: "وحشتني ♥ (من الصفحة)" })
+    }).then(function(r){ if (!r.ok) throw new Error("x"); return r.json(); })
+      .then(function(){ toast("وصلتله ♥"); b.disabled = false; })
+      .catch(function(){ toast("مش راضي يتبعت دلوقتي، جرّبي تاني بعد شوية."); b.disabled = false; });
+  });
+}
+
 /* ظهور الأقسام + شريط التنقل */
 function observeReveals(){
   var blocks = document.querySelectorAll(".reveal");
@@ -1954,5 +2216,7 @@ function observeReveals(){
   for (var m=0;m<secs.length;m++) io2.observe(secs[m]);
 }
 </script>
+<button class="missbtn" id="missbtn" type="button">وحشتني ♥</button>
+<div class="toast" id="toast"></div>
 </body>
 </html>
