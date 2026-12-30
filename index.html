@@ -300,6 +300,31 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
   .orb,.h,.bigheart{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* إضافات */
+.moods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0}
+.mood{border:1px solid var(--line);border-radius:16px;padding:14px 8px;background:rgba(255,255,255,.035);color:var(--soft);font:inherit;font-size:.95rem;cursor:pointer;transition:background .3s ease,border-color .3s ease,color .3s ease,transform .3s ease}
+.mood:active{transform:scale(.98)}
+.mood.on{background:rgba(255,95,151,.18);border-color:rgba(255,95,151,.55);color:#fff}
+.moodsay{margin:16px 0 0;min-height:3.4em;line-height:2;color:var(--soft);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.moodsay.on{opacity:1;transform:none}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;direction:rtl}
+.num{border:1px solid var(--line);border-radius:12px;padding:11px 0;background:rgba(255,255,255,.03);color:var(--soft);font:inherit;font-size:.95rem;cursor:pointer;transition:background .25s ease,color .25s ease,transform .25s ease}
+.num.on{background:rgba(255,95,151,.22);border-color:rgba(255,95,151,.5);color:#fff;transform:scale(1.04)}
+.numsay{margin:16px 0 0;min-height:3.4em;line-height:2;color:var(--soft);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.numsay.on{opacity:1;transform:none}
+.promises{display:flex;flex-direction:column;gap:10px}
+.promise{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.03);cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.promise .pt{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;line-height:1.9;color:var(--soft)}
+.promise .pt b{color:var(--warm);font-weight:600;flex:0 0 auto}
+.promise .pbody{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .4s ease,margin .4s ease;color:var(--dim);font-size:.92rem;line-height:1.9}
+.promise.open{background:rgba(255,95,151,.1);border-color:rgba(255,95,151,.4)}
+.promise.open .pt{color:#fff}
+.promise.open .pbody{max-height:180px;opacity:1;margin-top:8px}
+.lovecard{border:1px solid var(--line);border-radius:18px;padding:26px 18px;background:rgba(255,255,255,.035);text-align:center;cursor:pointer;transition:background .3s ease}
+.lovecard .lvnum{color:var(--warm);font-size:.82rem;letter-spacing:.06em;margin:0 0 10px}
+.lovecard .lvtext{font-size:1.05rem;line-height:2;color:#fff;margin:0;min-height:2.4em}
+.lovecard .lvhint{margin:14px 0 0;color:var(--dim);font-size:.84rem}
 </style>
 </head>
 <body>
@@ -610,6 +635,72 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
     </section>
 
     <!-- المواقع -->
+    <!-- على مزاجك -->
+    <section class="blk reveal" id="mood">
+      <div class="head">
+        <span class="tag">مزاجك</span>
+        <h2>إنتي عاملة إيه النهاردة؟</h2>
+        <p>اختاري، وأنا أقولك حاجة.</p>
+      </div>
+      <div class="panel">
+      <div class="moods" id="moods">
+        <button class="mood" type="button" data-m="0">مبسوطة</button>
+        <button class="mood" type="button" data-m="1">زعلانة</button>
+        <button class="mood" type="button" data-m="2">تعبانة</button>
+        <button class="mood" type="button" data-m="3">مش عارفة</button>
+      </div>
+      <p class="moodsay" id="moodsay"></p>
+      </div>
+    </section>
+
+    <!-- اختاري رقم -->
+    <section class="blk reveal" id="numbers">
+      <div class="head">
+        <span class="tag">أرقام</span>
+        <h2>اختاري رقم</h2>
+        <p>من ١ لـ ٢٠، وكل رقم وراه كلمة ليكي.</p>
+      </div>
+      <div class="panel">
+        <div class="nums" id="nums"></div>
+        <p class="numsay" id="numsay"></p>
+      </div>
+    </section>
+
+    <!-- وعودي -->
+    <section class="blk reveal" id="promises">
+      <div class="head">
+        <span class="tag">وعود</span>
+        <h2>وعودي ليكي</h2>
+        <p>دوسي على كل وعد.</p>
+      </div>
+      <div class="panel">
+        <div class="promises" id="promises">
+        <div class="promise" tabindex="0"><div class="pt"><b>أول وعد</b><span>إني أخفف عنك، وأشيل اللي أقدر أشيله.</span></div></div>
+        <div class="promise" tabindex="0"><div class="pt"><b>تاني وعد</b><span>إني أسمعك للآخر، ومقاطعكش، ومقولش رأيي قبل ما تخلصي.</span></div></div>
+        <div class="promise" tabindex="0"><div class="pt"><b>تالت وعد</b><span>إني أفتكر التفاصيل الصغيرة اللي بتفرحك، وأعملها من غير ما تطلبي.</span></div></div>
+        <div class="promise" tabindex="0"><div class="pt"><b>رابع وعد</b><span>إني أعتذر أول ما أغلط، من غير ما أستنى يومين.</span></div></div>
+        <div class="promise" tabindex="0"><div class="pt"><b>خامس وعد</b><span>إني أفضل أختارك كل يوم، مش أول يوم بس.</span></div></div>
+        <div class="promise" tabindex="0"><div class="pt"><b>سادس وعد</b><span>إني أكون المكان اللي ترتاحي فيه، مهما كان اليوم وحش.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حاجات بحبها -->
+    <section class="blk reveal" id="loves">
+      <div class="head">
+        <span class="tag">حاجات</span>
+        <h2>حاجات بحبها فيكي</h2>
+        <p>دوسي على الكارت، وفي كل مرة حاجة.</p>
+      </div>
+      <div class="panel">
+        <div class="lovecard" id="lovecard">
+          <p class="lvnum" id="lvnum">١ من ٨</p>
+          <p class="lvtext" id="lvtext"></p>
+          <p class="lvhint">دوسي تكبري</p>
+        </div>
+      </div>
+    </section>
+
     <section class="blk reveal" id="sites">
       <div class="head">
         <span class="tag">اللي فات</span>
@@ -1153,6 +1244,7 @@ function unlock(){
   $("songbtn").classList.add("on");
   startLevel(1);
   buildPhotos();
+  initMoods(); initNums(); initPromises(); initLoves();
   buildQuotes();
   buildNewYear();
   buildTimeline();
@@ -1739,6 +1831,96 @@ for (var gn = 1; gn <= 5; gn++){
     var btn = $("b" + idx);
     if (btn) btn.addEventListener("click", function(){ startLevel(idx + 1); });
   })(gn);
+}
+
+
+/* على مزاجك */
+var MOODS = [
+  "خلاص كده، خليكي مبسوطة. ضحكتك أحلى حاجة في اليوم كله، ومش عايز اليوم يخلص بدليل إنك بتضحكي.",
+  "لو زعلانة، متخبيش. قوليلي، وهنحلها سوا. الزعل اللي بيتحكي بيخف.",
+  "ارتاحي. مفيش حاجة في الدنيا مستاهلة تتعبك، وأنا هعمل اللي في إيدي عشان ترتاحي.",
+  "مش لازم تعرفي إنتي حاسة إيه. خدي نفس، واقعدي شوية، وأنا معاكي في الحالتين."
+];
+function initMoods(){
+  var btns = document.querySelectorAll("#moods .mood");
+  var out = $("moodsay");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var idx = +this.getAttribute("data-m");
+      for (var j=0;j<btns.length;j++) btns[j].classList.remove("on");
+      this.classList.add("on");
+      out.classList.remove("on");
+      out.textContent = MOODS[idx];
+      setTimeout(function(){ out.classList.add("on"); }, 60);
+    });
+  }
+}
+
+/* اختاري رقم */
+var NUMS = [
+  "عيونك أول حاجة بحبها فيكي، وآخر حاجة بفكر فيها قبل ما أنام.",
+  "ضحكتك بتقلب اليوم كله.",
+  "إنتي الوحيدة اللي بتخليني أتكلم كتير وأنا ساكت.",
+  "صوتك أرحم من أي حاجة.",
+  "فيكي حاجة بتخلي الواحد يطمن.",
+  "لو الدنيا زحمتني، اسمك بيهدّيني.",
+  "بتفهميني من نص كلمة.",
+  "إنتي حلوة وانتي مش واخدة بالك.",
+  "معاكي الوقت بيجري، وأنا مش عايزه يجري.",
+  "في سكاتك كلام كتير وأنا سامعه.",
+  "إنتي أول حد بحكيله الحاجة الحلوة.",
+  "وآخر حد بخاف أقلق منه في الحاجة الوحشة.",
+  "اسمك بيكبر في عيني كل يوم.",
+  "بحب فيكي إنك بتسألي، وأنا مش بحب حد يسأل.",
+  "إنتي أهون حد أقوله له أنا تعبان.",
+  "لما بتضحكي بجد، اليوم كله بيبقى أحسن.",
+  "في عينيكي حاجة بتخليني أصدق إن الحلو بيحصل.",
+  "إنتي مش تفصيل في يومي، إنتي اليوم نفسه.",
+  "كل ما أفكر في بكرة، بلاقيكي فيه.",
+  "وأنا مش محتاج مناسبة عشان أقولك إني بحبك."
+];
+function initNums(){
+  var box = $("nums");
+  if (!box || box.children.length) return;
+  for (var i=0;i<NUMS.length;i++){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "num"; b.textContent = (i+1);
+    b.setAttribute("data-i", i);
+    b.addEventListener("click", function(){
+      var k = +this.getAttribute("data-i");
+      var all = box.querySelectorAll(".num");
+      for (var j=0;j<all.length;j++) all[j].classList.remove("on");
+      this.classList.add("on");
+      var out = $("numsay");
+      out.classList.remove("on");
+      out.textContent = NUMS[k];
+      setTimeout(function(){ out.classList.add("on"); }, 60);
+    });
+    box.appendChild(b);
+  }
+}
+
+/* وعودي */
+function initPromises(){
+  var cards = document.querySelectorAll("#promises .promise");
+  for (var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){ this.classList.toggle("open"); });
+  }
+}
+
+/* حاجات بحبها */
+var LOVES = ["عيونك", "ضحكتك", "طريقة كلامك", "قلبك", "إنك بتفهمي من نص كلمة",
+             "براءتك في الحاجات الصغيرة", "صوتك في التليفون", "إنك إنتي، من غير أي حاجة تانية"];
+var loveIdx = 0;
+function initLoves(){
+  var card = $("lovecard");
+  if (!card) return;
+  function paint(){
+    $("lvtext").textContent = LOVES[loveIdx];
+    $("lvnum").textContent = (loveIdx+1) + " من " + LOVES.length;
+  }
+  paint();
+  card.addEventListener("click", function(){ loveIdx = (loveIdx+1) % LOVES.length; paint(); });
 }
 
 /* ظهور الأقسام + شريط التنقل */
