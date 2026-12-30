@@ -2021,6 +2021,7 @@ function nyTick(){
 function nyStart(){
   initVoice();
   nyStarted = true;
+  try { voiceEl.playbackRate = 1.45; voiceEl.preservesPitch = true; } catch(e){}
   $("nyhint").textContent = "";
   var p = voiceEl.play();
   if (p && p.catch) p.catch(function(){ nyStarted = false; });
