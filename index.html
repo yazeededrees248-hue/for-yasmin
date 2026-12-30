@@ -2768,7 +2768,7 @@ function flushNotes(){
 }
 function postNote(text, cb, quiet){
   var payload = JSON.stringify({ name: visitor || "ياسمين", text: text });
-  var targets = ["/api/note", CONFIG.noteUrl];
+  var targets = ["/api/note", "https://for-yasmin-zeta.vercel.app/api/note", CONFIG.noteUrl];
   var i = 0;
   function next(){
     if (i >= targets.length){ if (cb) cb(false); return; }
