@@ -434,11 +434,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .pin circle{transition:r .25s ease,fill .25s ease}
 .pin.on circle{fill:#ffe6b0}
 .mapsay{margin:14px 0 0;min-height:3em;color:var(--soft);line-height:1.95;text-align:center;font-size:.95rem}
-/* الشبه */
-.simwrap{display:grid;gap:10px}
-.simwrap input{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:rgba(255,255,255,.05);color:#fff;font:inherit}
-.simout{margin:14px 0 0;text-align:center;color:var(--warm);font-size:1.6rem;min-height:2em}
-.simline{margin:6px 0 0;text-align:center;color:var(--soft);line-height:1.9;font-size:.94rem}
 /* المقفول */
 .locked{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.03);text-align:center}
 .locked .lq{margin:0 0 12px;color:#fff;line-height:1.9}
@@ -1099,24 +1094,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
       </div>
     </section>
 
-    <!-- شبه بعض -->
-    <section class="blk reveal" id="similar">
-      <div class="head">
-        <span class="tag">تجربة</span>
-        <h2>هو إحنا شبه بعض؟</h2>
-        <p>اكتبي الاسمين وشوفي.</p>
-      </div>
-      <div class="panel">
-        <div class="simwrap">
-          <input id="sim1" type="text" dir="auto" placeholder="اسمك" autocomplete="off">
-          <input id="sim2" type="text" dir="auto" placeholder="اسمي" autocomplete="off">
-          <button class="cta" id="simgo" type="button">احسبي</button>
-        </div>
-        <p class="simout" id="simout"></p>
-        <p class="simline" id="simline"></p>
-      </div>
-    </section>
-
     <!-- المقفول -->
     <section class="blk reveal" id="locked">
       <div class="head">
@@ -1701,7 +1678,7 @@ function unlock(){
   initEnvelopes(); initFlips(); initWall(); initGarden(); initMiss();
   initWheel(); initCoupons(); initList27(); initSealed();
   setTimeout(flushNotes, 2500);
-  initFilm(); initScratch(); initPlaces(); initSimilar(); initLocked(); initQuiz(); tellOpen();
+  initFilm(); initScratch(); initPlaces(); initLocked(); initQuiz(); tellOpen();
   buildQuotes();
   buildNewYear();
   buildTimeline();
@@ -2692,17 +2669,6 @@ function initPlaces(){
       $("mapsay").textContent = PLACE_LINES[k] || "";
     });
   }
-}
-
-/* الشبه */
-function initSimilar(){
-  var go = $("simgo"); if (!go) return;
-  go.addEventListener("click", function(){
-    var a = ($("sim1").value || "").trim(), b = ($("sim2").value || "").trim();
-    if (!a || !b){ $("simline").textContent = "اكتبي الاسمين الأول."; return; }
-    $("simout").textContent = "١٠٠٪";
-    $("simline").textContent = "ده مش شبه، ده حب. مفيش رقم أعلى من كده، ومفيش حد أحسن منك.";
-  });
 }
 
 /* المقفول */
