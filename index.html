@@ -609,7 +609,7 @@ function sendToHim(text, done){
         <p>دوسي عليها تنوّر.</p>
       </div>
       <div class="panel rosebox">
-        <svg class="rose" id="rose" viewBox="0 0 200 236" role="img" aria-label="وردة تتفتّح">
+        <svg class="rose" id="rosespin" viewBox="0 0 200 236" role="img" aria-label="وردة تتفتّح">
           <defs>
             <linearGradient id="rp1" x1="0" y1="0" x2="0.35" y2="1">
               <stop offset="0" stop-color="#ffd0e2"/><stop offset="0.45" stop-color="#ff8fbf"/><stop offset="1" stop-color="#c9316a"/>
@@ -690,7 +690,7 @@ function sendToHim(text, done){
         <p>حاجات مش بتتغلف، بس بتتحقق.</p>
       </div>
       <div class="panel giftwrap">
-        <div class="gift" id="gift" role="button" tabindex="0" aria-label="افتحي الهدية">
+        <div class="gift" id="giftbox" role="button" tabindex="0" aria-label="افتحي الهدية">
           <span class="bow"></span>
           <span class="lid"></span>
           <span class="box"></span>
@@ -848,7 +848,7 @@ function sendToHim(text, done){
         <p>دوسي على كل وعد.</p>
       </div>
       <div class="panel">
-        <div class="promises" id="promises">
+        <div class="promises" id="promisesbox">
         <div class="promise" tabindex="0"><div class="pt"><b>أول وعد</b><span>إني أخفف عنك، وأشيل اللي أقدر أشيله.</span></div></div>
         <div class="promise" tabindex="0"><div class="pt"><b>تاني وعد</b><span>إني أسمعك للآخر، ومقاطعكش، ومقولش رأيي قبل ما تخلصي.</span></div></div>
         <div class="promise" tabindex="0"><div class="pt"><b>تالت وعد</b><span>إني أفتكر التفاصيل الصغيرة اللي بتفرحك، وأعملها من غير ما تطلبي.</span></div></div>
@@ -1019,7 +1019,7 @@ function sendToHim(text, done){
         <p>دوسي على الكوبون اللي يعجبك، وأنا هيوصلني.</p>
       </div>
       <div class="panel">
-        <div class="coupons" id="coupons">
+        <div class="coupons" id="couponsbox">
         <div class="coupon" data-i="0" tabindex="0"><p class="ct">حضن من غير سؤال</p><p class="cs">صالح مرة واحدة. تقوليلي وأنا في السكة.</p></div>
         <div class="coupon" data-i="1" tabindex="0"><p class="ct">مكالمة طويلة مهما كنت مشغول</p><p class="cs">صالح مرة واحدة. ساعة على الأقل.</p></div>
         <div class="coupon" data-i="2" tabindex="0"><p class="ct">يوم كامل على مزاجك</p><p class="cs">صالح مرة واحدة. إنتي تختاري، وأنا أنفذ.</p></div>
@@ -1882,7 +1882,7 @@ function toggleRose(){
   box.classList.toggle("lit");
   $("rosesay").textContent = box.classList.contains("lit") ? "تفتّحت ♥ دوسي تاني لو عايزة تقفليها" : "دوسي عليها تتفتّح";
 }
-$("rose").addEventListener("click", function(e){ e.stopPropagation(); toggleRose(); });
+$("rosespin").addEventListener("click", function(e){ e.stopPropagation(); toggleRose(); });
 document.querySelector(".rosebox").addEventListener("click", function(e){ if (e.target.closest(".rose")) return; toggleRose(); });
 
 /* العدّاد */
@@ -1918,7 +1918,7 @@ function buildPrizes(){
   });
 }
 function openGift(){
-  var g = $("gift");
+  var g = $("giftbox");
   if (g.classList.contains("open")) return;
   g.classList.add("open");
   $("giftsay").textContent = "كل حاجة دي ليكي ♥";
@@ -1929,8 +1929,8 @@ function openGift(){
     })(items[i], i);
   }
 }
-$("gift").addEventListener("click", openGift);
-$("gift").addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); } });
+$("giftbox").addEventListener("click", openGift);
+$("giftbox").addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); } });
 
 /* القلب */
 var sayIdx = -1;
@@ -2533,7 +2533,7 @@ function initWheel(){
 /* الكوبونات */
 function couponsLoad(){ try { return JSON.parse(localStorage.getItem("coupons") || "[]"); } catch(e){ return []; } }
 function initCoupons(){
-  var box = $("coupons"); if (!box) return;
+  var box = $("couponsbox"); if (!box) return;
   var used = couponsLoad();
   var cards = box.querySelectorAll(".coupon");
   for (var i=0;i<cards.length;i++){
