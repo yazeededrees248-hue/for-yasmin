@@ -138,29 +138,31 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 .lbnav{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:12px}
 .lbnav button{width:52px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,246,250,.1);color:#fff;font-size:1.2rem}
 
-/* الشجرة */
-.treebox{display:flex;flex-direction:column;align-items:center;gap:8px}
-.treebox{position:relative}
-.tree{width:min(280px,72vw);height:auto;cursor:pointer;transition:filter .5s ease;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
-.tree .bulb{opacity:.18;transition:opacity .5s ease,filter .5s ease}
-.tree .star{transition:filter .5s ease}
-.treebox::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(246,198,122,.3) 0%,rgba(255,95,151,.12) 45%,transparent 70%);opacity:0;transition:opacity .8s ease;pointer-events:none;z-index:0}
-.treebox.lit::before{opacity:1}
-.treebox.lit .tree .bulb{opacity:1;filter:drop-shadow(0 0 7px #fff2c9)}
-.treebox.lit .tree .bulb:nth-child(1){transition-delay:.05s}
-.treebox.lit .tree .bulb:nth-child(2){transition-delay:.1s}
-.treebox.lit .tree .bulb:nth-child(3){transition-delay:.15s}
-.treebox.lit .tree .bulb:nth-child(4){transition-delay:.2s}
-.treebox.lit .tree .bulb:nth-child(5){transition-delay:.25s}
-.treebox.lit .tree .bulb:nth-child(6){transition-delay:.3s}
-.treebox.lit .tree .bulb:nth-child(7){transition-delay:.35s}
-.treebox.lit .tree .bulb:nth-child(8){transition-delay:.4s}
-.treebox.lit .tree .bulb:nth-child(9){transition-delay:.45s}
-.treebox.lit .tree .bulb:nth-child(10){transition-delay:.5s}
-.treebox.lit .tree .bulb:nth-child(11){transition-delay:.55s}
-.treebox.lit .tree .bulb:nth-child(12){transition-delay:.6s}
-.treebox.lit .tree .star{filter:drop-shadow(0 0 16px #ffd98a) drop-shadow(0 0 34px rgba(246,198,122,.7))}
-.treesay{margin:6px 0 0;color:var(--dim);font-size:.9rem;text-align:center}
+/* الفانوس */
+.fanousbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.fanous{width:min(230px,62vw);height:auto;cursor:pointer;transition:filter .6s ease;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.fanous .pane{opacity:.13;transition:opacity .6s ease,filter .6s ease}
+.fanous .flame{opacity:0;transition:opacity .7s ease .15s}
+.fanous .halo{opacity:0;transition:opacity .9s ease}
+.fanousbox::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(340px,86vw);height:340px;border-radius:50%;background:radial-gradient(circle,rgba(246,198,122,.34) 0%,rgba(255,95,151,.13) 46%,transparent 72%);opacity:0;transition:opacity .9s ease;pointer-events:none;z-index:0}
+.fanousbox.lit::before{opacity:1}
+.fanousbox.lit .fanous{filter:drop-shadow(0 16px 26px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(246,198,122,.55))}
+.fanousbox.lit .fanous .halo{opacity:1}
+.fanousbox.lit .fanous .flame{opacity:1}
+.fanousbox.lit .fanous .pane{opacity:1;filter:drop-shadow(0 0 8px #ffd489)}
+.fanousbox.lit .fanous .pane:nth-of-type(1){transition-delay:.05s}
+.fanousbox.lit .fanous .pane:nth-of-type(2){transition-delay:.1s}
+.fanousbox.lit .fanous .pane:nth-of-type(3){transition-delay:.15s}
+.fanousbox.lit .fanous .pane:nth-of-type(4){transition-delay:.2s}
+.fanousbox.lit .fanous .pane:nth-of-type(5){transition-delay:.25s}
+.fanousbox.lit .fanous .pane:nth-of-type(6){transition-delay:.3s}
+.fanousbox.lit .fanous .pane:nth-of-type(7){transition-delay:.35s}
+.fanousbox.lit .fanous .pane:nth-of-type(8){transition-delay:.4s}
+.fanousbox.lit .fanous .pane:nth-of-type(9){transition-delay:.45s}
+.fanousbox.lit .fanous .pane:nth-of-type(10){transition-delay:.5s}
+.fanousbox.lit .fanous .pane:nth-of-type(11){transition-delay:.55s}
+.fanousbox.lit .fanous .pane:nth-of-type(12){transition-delay:.6s}
+.fanoussay{margin:6px 0 0;color:var(--dim);font-size:.9rem;text-align:center}
 
 /* العدّاد */
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;margin:0 0 18px}
@@ -336,7 +338,7 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
     <a class="chip" href="#photos">صورك</a>
     <a class="chip" href="#firstpage">كلام صفحتك</a>
     <a class="chip" href="#newyear">رسالة ٢٠٢٧</a>
-    <a class="chip" href="#tree">الشجرة</a>
+    <a class="chip" href="#fanous">الفانوس</a>
     <a class="chip" href="#count">العدّاد</a>
     <a class="chip" href="#gift">الهدية</a>
     <a class="chip" href="#memories">ذكرياتنا</a>
@@ -399,47 +401,63 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
       </div>
     </section>
 
-    <!-- الشجرة -->
-    <section class="blk reveal" id="tree">
+    <!-- الفانوس -->
+    <section class="blk reveal" id="fanous">
       <div class="head">
         <span class="tag">نور</span>
-        <h2>الشجرة</h2>
-        <p>دوسي عليها تنوّر.</p>
+        <h2>الفانوس</h2>
+        <p>دوسي عليه ينوّر.</p>
       </div>
-      <div class="panel treebox">
-        <svg class="tree" id="tree" viewBox="0 0 200 250" role="img" aria-label="شجرة منوّرة">
+      <div class="panel fanousbox">
+        <svg class="fanous" id="fanous" viewBox="0 0 200 276" role="img" aria-label="فانوس مصري منوّر">
           <defs>
-            <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2f7a52"/><stop offset="1" stop-color="#1d5138"/>
+            <linearGradient id="fgold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6c67a"/><stop offset="0.5" stop-color="#d99a4e"/><stop offset="1" stop-color="#a86b28"/>
             </linearGradient>
-            <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3c9265"/><stop offset="1" stop-color="#226043"/>
+            <linearGradient id="fgold2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a86b28"/><stop offset="0.45" stop-color="#f6c67a"/><stop offset="1" stop-color="#a86b28"/>
             </linearGradient>
-            <linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#4aa878"/><stop offset="1" stop-color="#2a6d4c"/>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff2c9"/><stop offset="0.55" stop-color="#ffd489"/><stop offset="1" stop-color="#ff9ec7"/>
             </linearGradient>
+            <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#ffe6b0" stop-opacity="0.85"/><stop offset="1" stop-color="#ffe6b0" stop-opacity="0"/>
+            </radialGradient>
           </defs>
-          <rect x="88" y="196" width="24" height="34" rx="6" fill="#5a3220"/>
-          <polygon points="100,44 168,132 32,132" fill="url(#tg1)"/>
-          <polygon points="100,84 178,172 22,172" fill="url(#tg2)"/>
-          <polygon points="100,126 188,208 12,208" fill="url(#tg3)"/>
-          <polygon class="star" points="100,8 106,30 128,30 110,44 117,66 100,52 83,66 90,44 72,30 94,30" fill="#f6c67a"/>
-          <g class="lights">
-            <circle class="bulb" cx="100" cy="62" r="4.5" fill="#ff5f97"/>
-            <circle class="bulb" cx="70" cy="98" r="4.5" fill="#ffe07a"/>
-            <circle class="bulb" cx="130" cy="98" r="4.5" fill="#8fe3ff"/>
-            <circle class="bulb" cx="100" cy="112" r="4.5" fill="#ff9ec7"/>
-            <circle class="bulb" cx="56" cy="142" r="4.5" fill="#ffe07a"/>
-            <circle class="bulb" cx="144" cy="142" r="4.5" fill="#ff5f97"/>
-            <circle class="bulb" cx="100" cy="150" r="4.5" fill="#8fe3ff"/>
-            <circle class="bulb" cx="34" cy="186" r="4.5" fill="#ff9ec7"/>
-            <circle class="bulb" cx="166" cy="186" r="4.5" fill="#ffe07a"/>
-            <circle class="bulb" cx="76" cy="186" r="4.5" fill="#ff5f97"/>
-            <circle class="bulb" cx="124" cy="186" r="4.5" fill="#8fe3ff"/>
-            <circle class="bulb" cx="100" cy="196" r="4.5" fill="#ffe07a"/>
-          </g>
+          <circle class="halo" cx="100" cy="150" r="96" fill="url(#halo)"/>
+          <circle cx="100" cy="18" r="7.5" fill="none" stroke="url(#fgold2)" stroke-width="3.4"/>
+          <rect x="96.5" y="24" width="7" height="9" rx="2" fill="#d99a4e"/>
+          <circle cx="100" cy="35" r="4.5" fill="#f6c67a"/>
+          <polygon points="100,39 136,64 64,64" fill="url(#fgold)"/>
+          <rect x="60" y="62" width="80" height="11" rx="3" fill="url(#fgold2)"/>
+          <rect x="56" y="73" width="88" height="9" rx="3" fill="#a86b28"/>
+          <rect x="60" y="82" width="80" height="130" rx="7" fill="url(#fgold)"/>
+          <rect x="69" y="89" width="62" height="116" rx="5" fill="#3a1d18"/>
+          <rect x="69" y="89" width="62" height="116" rx="5" fill="url(#glass)" opacity=".12"/>
+            <rect class="pane" x="74" y="80" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="92" y="80" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="110" y="80" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="74" y="112" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="92" y="112" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="110" y="112" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="74" y="144" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="92" y="144" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="110" y="144" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="74" y="176" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="92" y="176" width="16" height="30" rx="3" fill="url(#glass)"/>
+            <rect class="pane" x="110" y="176" width="16" height="30" rx="3" fill="url(#glass)"/>
+          <rect x="71" y="108" width="58" height="3" rx="1.5" fill="#a86b28" opacity=".65"/>
+          <rect x="71" y="140" width="58" height="3" rx="1.5" fill="#a86b28" opacity=".65"/>
+          <rect x="71" y="172" width="58" height="3" rx="1.5" fill="#a86b28" opacity=".65"/>
+          <ellipse class="flame" cx="100" cy="196" rx="9" ry="6" fill="#fff6d8"/>
+          <rect x="56" y="212" width="88" height="13" rx="4" fill="url(#fgold2)"/>
+          <rect x="66" y="225" width="68" height="9" rx="3" fill="#a86b28"/>
+          <rect x="92" y="234" width="16" height="6" rx="3" fill="#d99a4e"/>
+          <path d="M100 240 L100 252" stroke="#d99a4e" stroke-width="3"/>
+          <circle cx="100" cy="258" r="7" fill="#ff5f97"/>
+          <circle cx="100" cy="258" r="7" fill="#ff9ec7" opacity=".5"/>
         </svg>
-        <p class="treesay" id="treesay">دوسي عليها</p>
+        <p class="fanoussay" id="fanoussay">دوسي عليه</p>
       </div>
     </section>
 
@@ -474,7 +492,7 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
           <span class="lid"></span>
           <span class="box"></span>
         </div>
-        <p class="treesay" id="giftsay">دوسي على العلبة</p>
+        <p class="fanoussay" id="giftsay">دوسي على العلبة</p>
         <ul class="prizes" id="prizes"></ul>
       </div>
     </section>
@@ -1274,14 +1292,14 @@ function typeLetter(){
 }
 $("replay").addEventListener("click", typeLetter);
 
-/* الشجرة */
-function toggleTree(){
-  var box = document.querySelector(".treebox");
+/* الفانوس */
+function toggleFanous(){
+  var box = document.querySelector(".fanousbox");
   box.classList.toggle("lit");
-  $("treesay").textContent = box.classList.contains("lit") ? "نوّرت ♥ دوسي تاني لو عايزة تطفّيها" : "دوسي عليها تنوّر";
+  $("fanoussay").textContent = box.classList.contains("lit") ? "نوّر ♥ دوسي تاني لو عايزة تطفّيه" : "دوسي عليه ينوّر";
 }
-$("tree").addEventListener("click", function(e){ e.stopPropagation(); toggleTree(); });
-document.querySelector(".treebox").addEventListener("click", function(e){ if (e.target.closest(".tree")) return; toggleTree(); });
+$("fanous").addEventListener("click", function(e){ e.stopPropagation(); toggleFanous(); });
+document.querySelector(".fanousbox").addEventListener("click", function(e){ if (e.target.closest(".fanous")) return; toggleFanous(); });
 
 /* العدّاد */
 function startCountdown(){
