@@ -910,12 +910,14 @@ var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على في
             <radialGradient id="mg" cx="0.38" cy="0.34" r="0.72">
               <stop offset="0" stop-color="#fffdf2"/><stop offset="0.7" stop-color="#fff2c9"/><stop offset="1" stop-color="#e8d7a6"/>
             </radialGradient>
+            <mask id="mmask">
+              <rect width="200" height="200" fill="#000"/>
+              <circle cx="100" cy="100" r="46" fill="#fff"/>
+              <ellipse cx="106" cy="100" rx="39.5" ry="46" fill="#000"/>
+            </mask>
           </defs>
-          <circle cx="100" cy="100" r="46" fill="url(#mg)"/>
-          <circle cx="86" cy="88" r="7" fill="#e6d5a4" opacity=".55"/>
-          <circle cx="112" cy="112" r="5" fill="#e6d5a4" opacity=".45"/>
-          <circle cx="104" cy="80" r="4" fill="#e6d5a4" opacity=".4"/>
-          <path d="M100 54 A45.5 46 0 0 0 100 146 A46 46 0 0 1 100 54 Z" fill="#1a0a14"/>
+          <circle cx="100" cy="100" r="46" fill="url(#mg)" mask="url(#mmask)"/>
+          <circle cx="80" cy="86" r="6" fill="#e6d5a4" opacity=".5" mask="url(#mmask)"/>
         </svg>
         <p class="moonsay">القمر كان كده بالليل. وأنا كنت مبسوط أكتر منه.</p>
       </div>
