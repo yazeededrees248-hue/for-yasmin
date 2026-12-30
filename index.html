@@ -198,6 +198,15 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 footer{text-align:center;padding:56px 22px 30px;color:var(--dim);font-size:.88rem;line-height:2}
 footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);display:block;margin-bottom:6px}
 
+/* الدفتر */
+textarea{width:100%;min-height:130px;font:inherit;font-size:1rem;line-height:1.9;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);outline:none;resize:vertical}
+textarea::placeholder{color:var(--dim)}
+textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.16)}
+.noteacts{display:flex;gap:10px;margin-top:14px}
+.noteacts .cta{font-size:.96rem;padding:13px}
+.noteacts .cta.ghost{flex:0 0 auto;padding:13px 18px}
+.noteend{margin:14px 0 0;font-size:.86rem;line-height:1.85;color:var(--dim)}
+
 /* كلام الصفحات القديمة */
 .quotes{margin:0;padding:0;list-style:none}
 .quotes li{padding:13px 0;border-bottom:1px dashed rgba(255,214,230,.16);font-family:"Aref Ruqaa",serif;font-size:1.04rem;line-height:2.05;color:#ffe9f1}
@@ -262,6 +271,7 @@ footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);d
     <a class="chip" href="#count">العدّاد</a>
     <a class="chip" href="#gift">الهدية</a>
     <a class="chip" href="#heart">قلبك</a>
+    <a class="chip" href="#notebook">اكتبيلي</a>
     <a class="chip" href="#sites">المواقع</a>
   </nav>
 
@@ -407,6 +417,24 @@ footer .sig{font-family:"Aref Ruqaa",serif;font-size:1.35rem;color:var(--soft);d
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C14 43 7 33 7 23.5 7 16.5 12.4 11 19 11c5 0 9.2 2.7 13 8 3.8-5.3 8-8 13-8 6.6 0 12 5.5 12 12.5C57 33 50 43 32 56z" fill="#ff5f97"/></svg>
         </button>
         <p class="say" id="say">دوسي ♥</p>
+      </div>
+    </section>
+
+    <!-- الدفتر -->
+    <section class="blk reveal" id="notebook">
+      <div class="head">
+        <span class="tag">دفترنا</span>
+        <h2>اكتبيلي</h2>
+        <p>أي حاجة في بالك، ولو حتى سطر.</p>
+      </div>
+      <div class="panel">
+        <textarea id="note" dir="auto" aria-label="كلامك"></textarea>
+        <div class="noteacts">
+          <button class="cta" id="sendnote" type="button">ابعتيها</button>
+          <button class="cta ghost" id="copynote" type="button">انسخيها</button>
+        </div>
+        <p class="msg" id="notemsg" role="status" aria-live="polite"></p>
+        <p class="noteend">لما تدوسي «ابعتيها» الكلام يوصلني على طول. ولو مكتبتيش، بيفضل محفوظ على موبايلك ومحدش بيشوفه غيرك.</p>
       </div>
     </section>
 
@@ -841,6 +869,15 @@ var CONFIG = {
     "كل سنه وانتي الضحكه مرسومه ع وشك وابتحلي اكتر واكتر 😊❤💙 ربنا يفرحك دايما ويبسطك 💚❤"
   ],
 
+  /* الدفتر: نفس السيرفر بتاع صفحتك */
+  noteUrl: "https://notes-relay.vercel.app/api/note",
+  notesFrom: "من ",
+  noteSending: "ثانية واحدة، بتبعتها.",
+  noteSent: "وصلني كلامك ❤️",
+  copyOk: "اتنسخ.",
+  copyManual: "الكلام متعلم عليه. دوسي عليه مطولاً واختاري نسخ.",
+  sendManual: "مقدرتش أبعت. الكلام متعلم عليه، دوسي عليه مطولاً واختاري نسخ.",
+
   /* تعليق تحت كل صورة، بنفس ترتيب الصور */
   photoCaptions: [
     "قعدت أتفرج على الصورة دي كتير قبل ما أرد عليكي.",
@@ -878,7 +915,9 @@ var norm = function(s){ return (s || "").trim().toLowerCase().replace(/\s+/g," "
 })();
 
 /* البوابة */
+var visitor = "";
 function unlock(){
+  visitor = $("who").value.trim();
   $("gate").classList.add("hidden");
   var app = $("app");
   app.classList.remove("hidden");
@@ -1084,6 +1123,72 @@ $("bigheart").addEventListener("click", function(){
   el.textContent = CONFIG.sayings[next];
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 });
+
+/* الدفتر */
+function noteMsg(t, bad){
+  var m = $("notemsg");
+  m.textContent = t;
+  m.className = bad ? "msg err" : "msg";
+}
+function saveDraft(){
+  try { localStorage.setItem("for-yasmin-note", $("note").value); } catch (e) {}
+}
+function selectAll(el){
+  el.focus(); el.select();
+  if (el.setSelectionRange){ try { el.setSelectionRange(0, el.value.length); } catch (e) {} }
+}
+function copyText(text, okFn, failFn){
+  var el = $("note");
+  var legacy = function(){
+    var ok = false;
+    el.focus(); el.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ok){ el.setSelectionRange(el.value.length, el.value.length); el.blur(); okFn(); }
+    else { selectAll(el); failFn(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(okFn, legacy);
+  } else {
+    legacy();
+  }
+}
+function noteText(){
+  return CONFIG.notesFrom + (visitor || "ياسمين") + "\n\n" + $("note").value.trim();
+}
+function sendNote(){
+  var t = $("note").value.trim();
+  if (!t){ noteMsg("لسه مفيش كلام.", true); return; }
+  var text = noteText();
+  saveDraft();
+  noteMsg(CONFIG.noteSending, false);
+  fetch(CONFIG.noteUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: visitor || "ياسمين", text: text })
+  }).then(function(r){
+    if (!r.ok) throw new Error("send");
+    return r.json();
+  }).then(function(d){
+    if (!d || !d.ok) throw new Error("send");
+    noteMsg(CONFIG.noteSent, false);
+  }).catch(function(){
+    copyText(text, function(){ noteMsg(CONFIG.sendManual, true); },
+                   function(){ noteMsg(CONFIG.copyManual, true); });
+  });
+}
+function copyNote(){
+  var t = $("note").value.trim();
+  if (!t){ noteMsg("لسه مفيش كلام.", true); return; }
+  copyText(noteText(), function(){ noteMsg(CONFIG.copyOk, false); },
+                        function(){ noteMsg(CONFIG.copyManual, true); });
+}
+$("sendnote").addEventListener("click", sendNote);
+$("copynote").addEventListener("click", copyNote);
+$("note").addEventListener("input", saveDraft);
+try {
+  var saved = localStorage.getItem("for-yasmin-note");
+  if (saved) $("note").value = saved;
+} catch (e) {}
 
 /* ظهور الأقسام + شريط التنقل */
 function observeReveals(){
