@@ -444,7 +444,7 @@ function sendToHim(text, done){
 .filmclose{border:0;border-radius:999px;padding:10px 22px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
 /* الاخربشة */
 .scratchwrap{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,246,216,.06)}
-.scratchtext{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;color:#fff;font-size:.98rem;line-height:1.95}
+.scratchtext{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#fff;font-size:.98rem;line-height:1.8;background:rgba(255,246,216,.05)}
 .scratchwrap canvas{position:relative;display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
 .scratchhint{margin:10px 0 0;color:var(--dim);font-size:.84rem;text-align:center}
 /* الخريطة */
@@ -1084,7 +1084,10 @@ function sendToHim(text, done){
       </div>
       <div class="panel">
         <div class="scratchwrap" id="scratchwrap">
-          <div class="scratchtext" id="scratchtext">فيه حاجة مستخبية تحت. اخربشي وشوفيها.</div>
+          <div class="scratchtext" id="scratchtext">
+            <img id="scratchphoto" alt="" style="max-width:100%;max-height:100%;border-radius:10px;object-fit:contain">
+            <p style="margin:8px 0 0;font-size:.9rem;color:var(--soft)">الصورة دي لوحدها تستاهل تتعلّق على الحيطة.</p>
+          </div>
           <canvas id="scratchcv" width="420" height="190"></canvas>
         </div>
         <p class="scratchhint">بإيدك، على مهلك.</p>
@@ -2636,6 +2639,8 @@ function initFilm(){
 /* الاخربشة */
 function initScratch(){
   var cv = $("scratchcv"); if (!cv) return;
+  var ph = $("scratchphoto");
+  if (ph && CONFIG.photos && CONFIG.photos.length){ ph.src = CONFIG.photos[Math.min(3, CONFIG.photos.length-1)].src; }
   if (cv.getAttribute("data-ready") === "1") return;
   cv.setAttribute("data-ready", "1");
   var ctx = cv.getContext("2d");
@@ -2714,13 +2719,8 @@ function initSimilar(){
   go.addEventListener("click", function(){
     var a = ($("sim1").value || "").trim(), b = ($("sim2").value || "").trim();
     if (!a || !b){ $("simline").textContent = "اكتبي الاسمين الأول."; return; }
-    var h = 0, str = a + "|" + b;
-    for (var i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) % 100003; }
-    var pct = 70 + (h % 30);
-    $("simout").textContent = pct + "%";
-    $("simline").textContent = pct >= 90
-      ? "ده مش شبه، ده نفس الحاجة مرتين."
-      : (pct >= 80 ? "شبه كبير، وأنا مش مستغرب." : "الشبه في الحاجة اللي مش بتتشبه: إننا بنختار بعض.");
+    $("simout").textContent = "١٠٠٪";
+    $("simline").textContent = "ده مش شبه، ده حب. مفيش رقم أعلى من كده، ومفيش حد أحسن منك.";
   });
 }
 
@@ -2752,6 +2752,9 @@ function initQuiz(){
       for (var j=0;j<sibs.length;j++) sibs[j].classList.remove("on");
       this.classList.add("on");
       if (rep){ rep.textContent = this.getAttribute("data-r"); rep.classList.add("on"); }
+      var card = this.closest(".quizq");
+      var q = card ? card.querySelector(".qt").textContent : "";
+      sendToHim("جاوبت على سؤال «" + q + "» بـ: " + this.textContent);
     });
   }
 }
