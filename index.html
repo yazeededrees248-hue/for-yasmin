@@ -412,6 +412,47 @@ var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على في
 .sealed .stext{margin:12px 0 0;color:var(--soft);line-height:1.95;font-size:.94rem}
 .sealed .scount{margin:14px 0 0;color:var(--warm);font-size:1.05rem;letter-spacing:.04em}
 .sealed.opened{background:rgba(255,95,151,.1);border-color:rgba(255,95,151,.4)}
+
+/* الفيلم */
+.filmbox{position:fixed;inset:0;z-index:120;background:rgba(10,3,8,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px}
+.filmbox.hidden{display:none}
+.filmbox img{max-width:100%;max-height:64vh;border-radius:14px;object-fit:contain;animation:filmslow 3.6s ease-out forwards}
+@keyframes filmslow{from{transform:scale(1)}to{transform:scale(1.06)}}
+.filmline{color:#fff;font-size:1rem;line-height:1.9;text-align:center;min-height:3.4em;margin:0;max-width:520px}
+.filmclose{border:0;border-radius:999px;padding:10px 22px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+/* الاخربشة */
+.scratchwrap{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,246,216,.06)}
+.scratchtext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;color:#fff;font-size:.98rem;line-height:1.95}
+.scratchwrap canvas{position:relative;display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
+.scratchhint{margin:10px 0 0;color:var(--dim);font-size:.84rem;text-align:center}
+/* الخريطة */
+.mapwrap{position:relative;width:100%;max-width:420px;margin:0 auto}
+.mapsvg{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pin{cursor:pointer}
+.pin circle{transition:r .25s ease,fill .25s ease}
+.pin.on circle{fill:#ffe6b0}
+.mapsay{margin:14px 0 0;min-height:3em;color:var(--soft);line-height:1.95;text-align:center;font-size:.95rem}
+/* الشبه */
+.simwrap{display:grid;gap:10px}
+.simwrap input{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:rgba(255,255,255,.05);color:#fff;font:inherit}
+.simout{margin:14px 0 0;text-align:center;color:var(--warm);font-size:1.6rem;min-height:2em}
+.simline{margin:6px 0 0;text-align:center;color:var(--soft);line-height:1.9;font-size:.94rem}
+/* المقفول */
+.locked{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.03);text-align:center}
+.locked .lq{margin:0 0 12px;color:#fff;line-height:1.9}
+.locked input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05);color:#fff;font:inherit;width:100%;max-width:280px;margin:0 auto 10px;display:block;text-align:center}
+.locked .lh{margin:8px 0 0;color:var(--dim);font-size:.84rem}
+.locked.open{border-color:rgba(255,95,151,.5);background:rgba(255,95,151,.1)}
+.locked .lbody{display:none;margin-top:14px;color:#fff;line-height:2}
+.locked.open .lbody{display:block}
+/* الأسئلة */
+.quizq{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.03);margin-bottom:12px}
+.quizq p.qt{margin:0 0 12px;color:#fff;line-height:1.9;font-size:.96rem}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopt{border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.04);color:var(--soft);font:inherit;font-size:.9rem;cursor:pointer;transition:.25s}
+.qopt.on{background:rgba(255,95,151,.2);border-color:rgba(255,95,151,.55);color:#fff}
+.qrep{margin:12px 0 0;color:var(--warm);font-size:.92rem;line-height:1.9;opacity:0;transition:opacity .4s ease}
+.qrep.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1008,6 +1049,112 @@ var LIST27_NAMES = ['نروح مكان جديد سوا', 'نتفرج على في
       </div>
     </section>
 
+    <!-- الفيلم -->
+    <section class="blk reveal" id="film">
+      <div class="head">
+        <span class="tag">فيلم صغير</span>
+        <h2>صورنا كلها في نص دقيقة</h2>
+        <p>شغّلي الفيلم وسيبي إيدك.</p>
+      </div>
+      <div class="panel">
+        <button class="cta" id="filmstart" type="button">شغّلي الفيلم</button>
+      </div>
+    </section>
+
+    <!-- الاخربشة -->
+    <section class="blk reveal" id="scratch">
+      <div class="head">
+        <span class="tag">اخربشي</span>
+        <h2>كارت مستور</h2>
+        <p>اخربشي هنا بإيدك.</p>
+      </div>
+      <div class="panel">
+        <div class="scratchwrap" id="scratchwrap">
+          <div class="scratchtext" id="scratchtext">فيه حاجة مستخبية تحت. اخربشي وشوفيها.</div>
+          <canvas id="scratchcv" width="420" height="190"></canvas>
+        </div>
+        <p class="scratchhint">بإيدك، على مهلك.</p>
+      </div>
+    </section>
+
+    <!-- أماكننا -->
+    <section class="blk reveal" id="places">
+      <div class="head">
+        <span class="tag">أماكن</span>
+        <h2>أماكننا</h2>
+        <p>دوسي على أي دبوس.</p>
+      </div>
+      <div class="panel">
+        <div class="mapwrap">
+          <svg class="mapsvg" viewBox="0 0 320 220" role="img" aria-label="خريطة">
+            <path d="M0 150 C60 130 90 170 150 150 C210 130 260 165 320 145 L320 220 L0 220 Z" fill="rgba(255,95,151,.10)"/>
+            <path d="M0 150 C60 130 90 170 150 150 C210 130 260 165 320 145" stroke="rgba(255,214,230,.35)" stroke-width="2" fill="none"/>
+            <path d="M40 40 L280 190" stroke="rgba(255,214,230,.14)" stroke-width="2"/>
+            <path d="M20 190 L300 50" stroke="rgba(255,214,230,.14)" stroke-width="2"/>
+            <g class="pin" data-p="0"><circle cx="70" cy="70" r="8" fill="#ff5f97"/><circle cx="70" cy="70" r="16" fill="none" stroke="rgba(255,95,151,.4)"/></g>
+            <g class="pin" data-p="1"><circle cx="190" cy="52" r="8" fill="#ff5f97"/><circle cx="190" cy="52" r="16" fill="none" stroke="rgba(255,95,151,.4)"/></g>
+            <g class="pin" data-p="2"><circle cx="250" cy="120" r="8" fill="#ff5f97"/><circle cx="250" cy="120" r="16" fill="none" stroke="rgba(255,95,151,.4)"/></g>
+            <g class="pin" data-p="3"><circle cx="120" cy="128" r="8" fill="#ff5f97"/><circle cx="120" cy="128" r="16" fill="none" stroke="rgba(255,95,151,.4)"/></g>
+            <g class="pin" data-p="4"><circle cx="60" cy="180" r="8" fill="#ff5f97"/><circle cx="60" cy="180" r="16" fill="none" stroke="rgba(255,95,151,.4)"/></g>
+          </svg>
+        </div>
+        <p class="mapsay" id="mapsay">دوسي على أي دبوس، وكل دبوس وراه كلمة.</p>
+      </div>
+    </section>
+
+    <!-- شبه بعض -->
+    <section class="blk reveal" id="similar">
+      <div class="head">
+        <span class="tag">تجربة</span>
+        <h2>هو إحنا شبه بعض؟</h2>
+        <p>اكتبي الاسمين وشوفي.</p>
+      </div>
+      <div class="panel">
+        <div class="simwrap">
+          <input id="sim1" type="text" dir="auto" placeholder="اسمك" autocomplete="off">
+          <input id="sim2" type="text" dir="auto" placeholder="اسمي" autocomplete="off">
+          <button class="cta" id="simgo" type="button">احسبي</button>
+        </div>
+        <p class="simout" id="simout"></p>
+        <p class="simline" id="simline"></p>
+      </div>
+    </section>
+
+    <!-- المقفول -->
+    <section class="blk reveal" id="locked">
+      <div class="head">
+        <span class="tag">مقفول</span>
+        <h2>في حاجة مقفولة هنا</h2>
+        <p>ومفتاحها حاجة إنتي بس تعرفيها.</p>
+      </div>
+      <div class="panel">
+        <div class="locked" id="lockedbox">
+          <p class="lq">اكتبي اسمي.</p>
+          <input id="lockin" type="text" dir="auto" placeholder="الاسم" autocomplete="off">
+          <button class="cta" id="lockgo" type="button">افتحي</button>
+          <p class="lh" id="lockhint">اللي صاحب الصفحة دي.</p>
+          <div class="lbody" id="lockbody">عرفتيه. خلاص كده أنا مطمن، إنتي عارفاني.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أسئلة -->
+    <section class="blk reveal" id="quiz">
+      <div class="head">
+        <span class="tag">أسئلة</span>
+        <h2>أسئلة بينا</h2>
+        <p>إنتي تجاوبي، وأنا أرد عليكي.</p>
+      </div>
+      <div class="panel">
+        <div class="quizq"><p class="qt">مين بيقول آسف الأول؟</p><div class="qopts"><button class="qopt" type="button" data-q="0" data-r="ده اللي بحبه فيكي.">أنا</button><button class="qopt" type="button" data-q="0" data-r="أنا كمان بادل، بس إنتي أسرع.">إنتي</button><button class="qopt" type="button" data-q="0" data-r="المهم إننا بنرجع لبعض.">محدش، بنتناقش</button></div><p class="qrep" data-q="0"></p></div>
+        <div class="quizq"><p class="qt">لو زعلنا، مين بيكلم التاني؟</p><div class="qopts"><button class="qopt" type="button" data-q="1" data-r="قلبي بيكبر عليّا.">أنا</button><button class="qopt" type="button" data-q="1" data-r="وأنا كمان بحس إنك بتفتحي الباب.">إنتي</button><button class="qopt" type="button" data-q="1" data-r="السكات ده وحش، خليها أنا.">بنقعد ساكتين</button></div><p class="qrep" data-q="1"></p></div>
+        <div class="quizq"><p class="qt">إيه أحلى حاجة في يومك؟</p><div class="qopts"><button class="qopt" type="button" data-q="2" data-r="الصبح عندك حلو.">الصبح</button><button class="qopt" type="button" data-q="2" data-r="بالليل أحلى لما بنتكلم.">بالليل</button><button class="qopt" type="button" data-q="2" data-r="ده أحلى وقت عندي أنا كمان.">وقت الكلام معايا</button></div><p class="qrep" data-q="2"></p></div>
+        <div class="quizq"><p class="qt">لو عندك يوم فاضي، تعملي إيه؟</p><div class="qopts"><button class="qopt" type="button" data-q="3" data-r="تستاهلي تنامي براحتك.">أنام</button><button class="qopt" type="button" data-q="3" data-r="لو خرجتي، خديني معاك.">أخرج</button><button class="qopt" type="button" data-q="3" data-r="ده اليوم اللي أنا بتمناه.">أقعد معاك</button></div><p class="qrep" data-q="3"></p></div>
+        <div class="quizq"><p class="qt">إيه أكتر حاجة بتضحكك؟</p><div class="qopts"><button class="qopt" type="button" data-q="4" data-r="أنا بحكي كتير عشان أسمع ضحكتك.">الكلام</button><button class="qopt" type="button" data-q="4" data-r="المواقف اللي بتحصل من غير ترتيب أحلى.">المواقف</button><button class="qopt" type="button" data-q="4" data-r="ضحكتك لوحدها موقف.">نفسي</button></div><p class="qrep" data-q="4"></p></div>
+        <div class="quizq"><p class="qt">لو تحكي عني في كلمة؟</p><div class="qopts"><button class="qopt" type="button" data-q="5" data-r="بحاول.">طيب</button><button class="qopt" type="button" data-q="5" data-r="مجنون بيكي، ده أصح وصف.">مجنون</button><button class="qopt" type="button" data-q="5" data-r="ده أقل حاجة أقدر أقولها.">بيخاف عليّا</button></div><p class="qrep" data-q="5"></p></div>
+      </div>
+    </section>
+
     <section class="blk reveal" id="sites">
       <div class="head">
         <span class="tag">اللي فات</span>
@@ -1556,6 +1703,7 @@ function unlock(){
   initMoods(); initNums(); initPromises(); initLoves();
   initEnvelopes(); initFlips(); initWall(); initGarden(); initMiss();
   initWheel(); initCoupons(); initList27(); initSealed();
+  initFilm(); initScratch(); initPlaces(); initSimilar(); initLocked(); initQuiz(); tellOpen();
   buildQuotes();
   buildNewYear();
   buildTimeline();
@@ -2431,6 +2579,168 @@ function initSealed(){
   tick();
 }
 
+
+/* الفيلم */
+function initFilm(){
+  var btn = $("filmstart"), box = $("filmbox"), shot = $("filmshot"), line = $("filmline"), close = $("filmclose");
+  if (!btn || !box) return;
+  var timer = null, typing = null;
+  function stop(){
+    if (timer) clearTimeout(timer);
+    if (typing) clearInterval(typing);
+    box.classList.add("hidden");
+  }
+  close.addEventListener("click", stop);
+  btn.addEventListener("click", function(){
+    if (!CONFIG.photos || !CONFIG.photos.length) return;
+    box.classList.remove("hidden");
+    var i = 0;
+    function step(){
+      if (i >= CONFIG.photos.length){ stop(); toast("خلص الفيلم ♥"); return; }
+      shot.src = CONFIG.photos[i].src;
+      shot.style.animation = "none"; void shot.offsetWidth; shot.style.animation = "";
+      var text = CONFIG.photoCaptions[i] || "";
+      line.textContent = "";
+      var k = 0;
+      if (typing) clearInterval(typing);
+      typing = setInterval(function(){
+        line.textContent = text.slice(0, k);
+        k++;
+        if (k > text.length) clearInterval(typing);
+      }, 34);
+      i++;
+      timer = setTimeout(step, 3600);
+    }
+    step();
+  });
+}
+
+/* الاخربشة */
+function initScratch(){
+  var cv = $("scratchcv"); if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var w = cv.width, h = cv.height;
+  var grad = ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,"#cfd3da"); grad.addColorStop(.5,"#9aa1ac"); grad.addColorStop(1,"#e6e9ef");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.font = "16px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("اخربشي", w/2, h/2 + 6);
+  ctx.globalCompositeOperation = "destination-out";
+  var down = false, cleared = false;
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return [cx * (w/r.width), cy * (h/r.height)];
+  }
+  function scratch(e){
+    var p2 = pos(e);
+    ctx.beginPath(); ctx.arc(p2[0], p2[1], 26, 0, Math.PI*2); ctx.fill();
+  }
+  cv.addEventListener("pointerdown", function(e){ down = true; scratch(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", function(e){ if (down) scratch(e); });
+  cv.addEventListener("pointerup", function(){ down = false; done(); });
+  cv.addEventListener("pointercancel", function(){ down = false; done(); });
+  function done(){
+    if (cleared) return;
+    try {
+      var d = ctx.getImageData(0,0,w,h).data, clear = 0;
+      for (var i=3;i<d.length;i+=40){ if (d[i] === 0) clear++; }
+      if (clear / (d.length/40) > 0.45){
+        cleared = true;
+        cv.style.transition = "opacity .5s ease"; cv.style.opacity = "0";
+        setTimeout(function(){ cv.style.display = "none"; }, 500);
+      }
+    } catch(err){}
+  }
+}
+
+/* أماكننا */
+var PLACE_LINES = [
+  "أي مكان أقعد فيه معاكي بيبقى أحلى مكان.",
+  "لو الدنيا زحمت، فاكرة إن في مكان هادي مستنيكي فيه.",
+  "المشوار معاكي مش مشوار.",
+  "أحلى حاجة في الخروج إني أرجع وأنا معايا صورك.",
+  "لو قعدنا على البحر ساكتين، ده أحلى كلام."
+];
+function initPlaces(){
+  var pins = document.querySelectorAll(".pin");
+  if (!pins.length) return;
+  for (var i=0;i<pins.length;i++){
+    pins[i].addEventListener("click", function(){
+      var k = +this.getAttribute("data-p");
+      for (var j=0;j<pins.length;j++) pins[j].classList.remove("on");
+      this.classList.add("on");
+      $("mapsay").textContent = PLACE_LINES[k] || "";
+    });
+  }
+}
+
+/* الشبه */
+function initSimilar(){
+  var go = $("simgo"); if (!go) return;
+  go.addEventListener("click", function(){
+    var a = ($("sim1").value || "").trim(), b = ($("sim2").value || "").trim();
+    if (!a || !b){ $("simline").textContent = "اكتبي الاسمين الأول."; return; }
+    var h = 0, str = a + "|" + b;
+    for (var i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) % 100003; }
+    var pct = 70 + (h % 30);
+    $("simout").textContent = pct + "%";
+    $("simline").textContent = pct >= 90
+      ? "ده مش شبه، ده نفس الحاجة مرتين."
+      : (pct >= 80 ? "شبه كبير، وأنا مش مستغرب." : "الشبه في الحاجة اللي مش بتتشبه: إننا بنختار بعض.");
+  });
+}
+
+/* المقفول */
+function initLocked(){
+  var go = $("lockgo"); if (!go) return;
+  go.addEventListener("click", function(){
+    var v = ($("lockin").value || "").trim().toLowerCase();
+    var box = $("lockedbox");
+    if (!v) return;
+    if (v.indexOf("يزيد") >= 0 || v.indexOf("yazeed") >= 0 || v.indexOf("زياد") >= 0){
+      box.classList.add("open");
+      $("lockhint").textContent = "";
+    } else {
+      $("lockhint").textContent = "مش ده. فكري تاني، إنتي عارفاه.";
+      fetch(CONFIG.noteUrl, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: visitor || "ياسمين", text: "جرّبت تفتح المقفول وكتبت: " + v })
+      }).catch(function(){});
+    }
+  });
+}
+
+/* الأسئلة */
+function initQuiz(){
+  var btns = document.querySelectorAll(".qopt");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      var q = this.getAttribute("data-q");
+      var rep = document.querySelector('.qrep[data-q="' + q + '"]');
+      var sibs = document.querySelectorAll('.qopt[data-q="' + q + '"]');
+      for (var j=0;j<sibs.length;j++) sibs[j].classList.remove("on");
+      this.classList.add("on");
+      if (rep){ rep.textContent = this.getAttribute("data-r"); rep.classList.add("on"); }
+    });
+  }
+}
+
+/* يعرّفه إنها فتحت */
+function tellOpen(){
+  try {
+    var n = parseInt(localStorage.getItem("opens") || "0", 10) + 1;
+    localStorage.setItem("opens", n);
+    if (sessionStorage.getItem("toldOpen") === "1") return;
+    sessionStorage.setItem("toldOpen", "1");
+    fetch(CONFIG.noteUrl, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: visitor || "ياسمين", text: "فتحت الصفحة ♥ (المرة رقم " + n + ")" })
+    }).catch(function(){});
+  } catch(e){}
+}
+
 /* ظهور الأقسام + شريط التنقل */
 function observeReveals(){
   var blocks = document.querySelectorAll(".reveal");
@@ -2467,5 +2777,10 @@ if (document.readyState === "loading"){ document.addEventListener("DOMContentLoa
 </script>
 <button class="missbtn" id="missbtn" type="button">وحشتني ♥</button>
 <div class="toast" id="toast"></div>
+<div class="filmbox hidden" id="filmbox">
+  <img id="filmshot" alt="">
+  <p class="filmline" id="filmline"></p>
+  <button class="filmclose" id="filmclose" type="button">إغلاق</button>
+</div>
 </body>
 </html>
