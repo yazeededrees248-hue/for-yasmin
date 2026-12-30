@@ -2694,7 +2694,23 @@ function dealScratchCards(n){
     card.cv.style.height = h + "px";
     coverCanvas(card.cv);
   }
-  requestAnimationFrame(function(){ sizeAndCover(); wireScratch(card.cv); });
+  var sized = 0;
+  function fit(){
+    var w = card.el.clientWidth || 0, h = card.text.scrollHeight || 0;
+    if (w < 40 || h < 40) return;
+    if (sized === w + ":" + h) return;
+    sized = w + ":" + h;
+    sizeAndCover();
+  }
+  requestAnimationFrame(function(){ fit(); wireScratch(card.cv); });
+  setTimeout(fit, 400);
+  window.addEventListener("resize", fit);
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) fit(); });
+    }, {threshold:.05});
+    io.observe(card.el);
+  }
 }
 function initScratch(){
   var box = $("scratchcards");
