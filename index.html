@@ -434,14 +434,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .pin circle{transition:r .25s ease,fill .25s ease}
 .pin.on circle{fill:#ffe6b0}
 .mapsay{margin:14px 0 0;min-height:3em;color:var(--soft);line-height:1.95;text-align:center;font-size:.95rem}
-/* المقفول */
-.locked{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.03);text-align:center}
-.locked .lq{margin:0 0 12px;color:#fff;line-height:1.9}
-.locked input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.05);color:#fff;font:inherit;width:100%;max-width:280px;margin:0 auto 10px;display:block;text-align:center}
-.locked .lh{margin:8px 0 0;color:var(--dim);font-size:.84rem}
-.locked.open{border-color:rgba(255,95,151,.5);background:rgba(255,95,151,.1)}
-.locked .lbody{display:none;margin-top:14px;color:#fff;line-height:2}
-.locked.open .lbody{display:block}
 /* الأسئلة */
 .quizq{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.03);margin-bottom:12px}
 .quizq p.qt{margin:0 0 12px;color:#fff;line-height:1.9;font-size:.96rem}
@@ -450,6 +442,17 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .qopt.on{background:rgba(255,95,151,.2);border-color:rgba(255,95,151,.55);color:#fff}
 .qrep{margin:12px 0 0;color:var(--warm);font-size:.92rem;line-height:1.9;opacity:0;transition:opacity .4s ease}
 .qrep.on{opacity:1}
+/* اللي بيتفتح بالصبر */
+.holdbox{border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:rgba(255,255,255,.03);text-align:center}
+.holdbox .hlock{font-size:1.7rem;color:var(--warm);transition:transform .4s ease}
+.holdbox .hint{margin:12px 0 0;color:var(--soft);font-size:.94rem;line-height:1.9}
+.holdbtn{margin:16px auto 0;display:block;border:1px solid rgba(255,95,151,.5);background:rgba(255,95,151,.14);color:#fff;font:inherit;font-size:.95rem;border-radius:999px;padding:14px 26px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.holdbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px auto 0;max-width:260px}
+.holdbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5f97,#f6c67a);transition:width .08s linear}
+.holdbox.open{border-color:rgba(255,95,151,.5);background:rgba(255,95,151,.1)}
+.holdbox.open .hlock{transform:scale(1.15)}
+.holdbox .hbody{max-height:0;overflow:hidden;opacity:0;color:#fff;line-height:2;font-size:.97rem;transition:max-height .5s ease,opacity .45s ease,margin .4s ease}
+.holdbox.open .hbody{max-height:200px;opacity:1;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1094,24 +1097,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
       </div>
     </section>
 
-    <!-- المقفول -->
-    <section class="blk reveal" id="locked">
-      <div class="head">
-        <span class="tag">مقفول</span>
-        <h2>في حاجة مقفولة هنا</h2>
-        <p>ومفتاحها حاجة إنتي بس تعرفيها.</p>
-      </div>
-      <div class="panel">
-        <div class="locked" id="lockedbox">
-          <p class="lq">اكتبي اسمي.</p>
-          <input id="lockin" type="text" dir="auto" placeholder="الاسم" autocomplete="off">
-          <button class="cta" id="lockgo" type="button">افتحي</button>
-          <p class="lh" id="lockhint">اللي صاحب الصفحة دي.</p>
-          <div class="lbody" id="lockbody">عرفتيه. خلاص كده أنا مطمن، إنتي عارفاني.</div>
-        </div>
-      </div>
-    </section>
-
     <!-- أسئلة -->
     <section class="blk reveal" id="quiz">
       <div class="head">
@@ -1126,6 +1111,24 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
         <div class="quizq"><p class="qt">لو عندك يوم فاضي، تعملي إيه؟</p><div class="qopts"><button class="qopt" type="button" data-q="3" data-r="تستاهلي تنامي براحتك.">أنام</button><button class="qopt" type="button" data-q="3" data-r="لو خرجتي، خديني معاك.">أخرج</button><button class="qopt" type="button" data-q="3" data-r="ده اليوم اللي أنا بتمناه.">أقعد معاك</button></div><p class="qrep" data-q="3"></p></div>
         <div class="quizq"><p class="qt">إيه أكتر حاجة بتضحكك؟</p><div class="qopts"><button class="qopt" type="button" data-q="4" data-r="أنا بحكي كتير عشان أسمع ضحكتك.">الكلام</button><button class="qopt" type="button" data-q="4" data-r="المواقف اللي بتحصل من غير ترتيب أحلى.">المواقف</button><button class="qopt" type="button" data-q="4" data-r="ضحكتك لوحدها موقف.">نفسي</button></div><p class="qrep" data-q="4"></p></div>
         <div class="quizq"><p class="qt">لو تحكي عني في كلمة؟</p><div class="qopts"><button class="qopt" type="button" data-q="5" data-r="بحاول.">طيب</button><button class="qopt" type="button" data-q="5" data-r="مجنون بيكي، ده أصح وصف.">مجنون</button><button class="qopt" type="button" data-q="5" data-r="ده أقل حاجة أقدر أقولها.">بيخاف عليّا</button></div><p class="qrep" data-q="5"></p></div>
+      </div>
+    </section>
+
+    <!-- اللي بيتفتح بالصبر -->
+    <section class="blk reveal" id="hold">
+      <div class="head">
+        <span class="tag">مقفول</span>
+        <h2>حاجة مقفولة</h2>
+        <p>مفتاحها مش كلمة. مفتاحها صبرك.</p>
+      </div>
+      <div class="panel">
+        <div class="holdbox" id="holdbox">
+          <div class="hlock" id="hlock">🔒</div>
+          <p class="hint" id="hint">دوسي على الزرار وسبي صباعك عليه ٣ ثواني.</p>
+          <button class="holdbtn" id="holdbtn" type="button">دوسي وسيبي صباعك</button>
+          <div class="holdbar"><i id="holdfill"></i></div>
+          <div class="hbody" id="hbody">فتحتيه. الصبر ده حب برضه، وأنا صابر على الدنيا كلها عشانك.</div>
+        </div>
       </div>
     </section>
 
@@ -1678,7 +1681,7 @@ function unlock(){
   initEnvelopes(); initFlips(); initWall(); initGarden(); initMiss();
   initWheel(); initCoupons(); initList27(); initSealed();
   setTimeout(flushNotes, 2500);
-  initFilm(); initScratch(); initPlaces(); initLocked(); initQuiz(); tellOpen();
+  initFilm(); initScratch(); initPlaces(); initHold(); initQuiz(); tellOpen();
   buildQuotes();
   buildNewYear();
   buildTimeline();
@@ -2671,23 +2674,6 @@ function initPlaces(){
   }
 }
 
-/* المقفول */
-function initLocked(){
-  var go = $("lockgo"); if (!go) return;
-  go.addEventListener("click", function(){
-    var v = ($("lockin").value || "").trim().toLowerCase();
-    var box = $("lockedbox");
-    if (!v) return;
-    if (v.indexOf("يزيد") >= 0 || v.indexOf("yazeed") >= 0 || v.indexOf("زياد") >= 0){
-      box.classList.add("open");
-      $("lockhint").textContent = "";
-    } else {
-      $("lockhint").textContent = "مش ده. فكري تاني، إنتي عارفاه.";
-      sendToHim("جرّبت تفتح المقفول وكتبت: " + v);
-    }
-  });
-}
-
 /* الأسئلة */
 function initQuiz(){
   var btns = document.querySelectorAll(".qopt");
@@ -2765,6 +2751,39 @@ function sendToHim(text, done){
   });
 }
 
+
+/* اللي بيتفتح بالصبر */
+function initHold(){
+  var box = $("holdbox"), btn = $("holdbtn"), fill = $("holdfill");
+  if (!box || !btn || !fill) return;
+  var timer = null, val = 0, done = false;
+  function stop(){
+    if (timer){ clearInterval(timer); timer = null; }
+    if (!done){ val = 0; fill.style.width = "0%"; }
+  }
+  function begin(e){
+    if (done) return;
+    if (e && e.cancelable) e.preventDefault();
+    if (timer) return;
+    timer = setInterval(function(){
+      val += 2.5;
+      fill.style.width = Math.min(100, val) + "%";
+      if (val >= 100){
+        clearInterval(timer); timer = null; done = true;
+        box.classList.add("open");
+        $("hlock").textContent = "🔓";
+        $("hint").textContent = "خلاص، فتح.";
+      }
+    }, 75);
+  }
+  btn.addEventListener("pointerdown", begin);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointerleave", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("touchstart", begin, {passive:false});
+  btn.addEventListener("touchend", stop);
+  window.addEventListener("mouseup", stop);
+}
 
 /* ظهور الأقسام + شريط التنقل */
 function observeReveals(){
