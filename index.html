@@ -2868,17 +2868,25 @@ if (document.readyState === "loading"){ document.addEventListener("DOMContentLoa
   }
 
   /* 4 - الحبة اللي بتتحرك بين التابات */
-  var chips = $("chips"), pill = null;
-  function placePill(){
+  var chips = $("chips"), pill = null, pillQ = false, pillKey = "";
+  function placePillNow(){
     if (!chips || !pill) return;
     var on = chips.querySelector(".chip.on");
-    if (!on){ pill.classList.remove("on"); return; }
+    if (!on){ pillKey = ""; pill.classList.remove("on"); return; }
     var r = on.getBoundingClientRect(), pr = chips.getBoundingClientRect();
+    var key = Math.round(r.width) + "," + Math.round(r.height) + "," + Math.round(r.top - pr.top) + "," + Math.round(r.left - pr.left);
+    if (key === pillKey) return;
+    pillKey = key;
     pill.style.width = r.width + "px";
     pill.style.height = r.height + "px";
     pill.style.top = (r.top - pr.top + chips.scrollTop) + "px";
     pill.style.transform = "translateX(" + (r.left - pr.left + chips.scrollLeft) + "px)";
-    pill.classList.add("on");
+    if (!pill.classList.contains("on")) pill.classList.add("on");
+  }
+  function placePill(){
+    if (pillQ) return;
+    pillQ = true;
+    requestAnimationFrame(function(){ pillQ = false; placePillNow(); });
   }
 
   /* 5 - هيكل عظمي لحد ما الصورة توصل */
