@@ -459,9 +459,7 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .chip{transition:transform .16s cubic-bezier(.2,.9,.3,1.6),background .3s ease,color .3s ease}
 .chip:active{transform:scale(.93)}
 #chips{position:relative}
-.chip-pill{position:absolute;left:0;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--rose2));opacity:0;pointer-events:none;z-index:0;transition:transform .34s cubic-bezier(.3,.9,.25,1),width .34s cubic-bezier(.3,.9,.25,1),height .34s ease,opacity .25s ease}
-.chip-pill.on{opacity:.9}
-#chips .chip{position:relative;z-index:1}
+
 .phimg.skel{background:rgba(255,255,255,.05)}
 .phimg.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.075) 46%,transparent 70%);transform:translateX(-100%);animation:shim 1.15s ease-in-out infinite}
 @keyframes shim{to{transform:translateX(100%)}}
@@ -2867,28 +2865,6 @@ if (document.readyState === "loading"){ document.addEventListener("DOMContentLoa
     el.addEventListener("pointercancel", function(){ el.style.setProperty("--mx","0px"); el.style.setProperty("--my","0px"); });
   }
 
-  /* 4 - الحبة اللي بتتحرك بين التابات */
-  var chips = $("chips"), pill = null, pillQ = false, pillKey = "";
-  function placePillNow(){
-    if (!chips || !pill) return;
-    var on = chips.querySelector(".chip.on");
-    if (!on){ pillKey = ""; pill.classList.remove("on"); return; }
-    var r = on.getBoundingClientRect(), pr = chips.getBoundingClientRect();
-    var key = Math.round(r.width) + "," + Math.round(r.height) + "," + Math.round(r.top - pr.top) + "," + Math.round(r.left - pr.left);
-    if (key === pillKey) return;
-    pillKey = key;
-    pill.style.width = r.width + "px";
-    pill.style.height = r.height + "px";
-    pill.style.top = (r.top - pr.top + chips.scrollTop) + "px";
-    pill.style.transform = "translateX(" + (r.left - pr.left + chips.scrollLeft) + "px)";
-    if (!pill.classList.contains("on")) pill.classList.add("on");
-  }
-  function placePill(){
-    if (pillQ) return;
-    pillQ = true;
-    requestAnimationFrame(function(){ pillQ = false; placePillNow(); });
-  }
-
   /* 5 - هيكل عظمي لحد ما الصورة توصل */
   function skeleton(img){
     var box = img.parentNode; if (!box || box.dataset.sk) return;
@@ -2902,14 +2878,6 @@ if (document.readyState === "loading"){ document.addEventListener("DOMContentLoa
     magnet($("go")); magnet($("startbtn")); magnet($("sendnote"));
     var cs = doc.querySelectorAll(".cta"); for (var i=0;i<cs.length;i++) magnet(cs[i]);
 
-    chips = $("chips");
-    if (chips && !pill){
-      pill = doc.createElement("span"); pill.className = "chip-pill"; chips.appendChild(pill);
-      new MutationObserver(placePill).observe(chips, {subtree:true, attributes:true, attributeFilter:["class"]});
-      chips.addEventListener("scroll", placePill, {passive:true});
-      window.addEventListener("resize", placePill);
-      setTimeout(placePill, 600);
-    }
 
     var imgs = doc.querySelectorAll("#grid img");
     for (var k=0;k<imgs.length;k++) skeleton(imgs[k]);
