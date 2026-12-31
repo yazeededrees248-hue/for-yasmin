@@ -183,14 +183,14 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 .gift:active{transform:scale(.97)}
 .gift .box{position:absolute;bottom:0;width:150px;height:92px;border-radius:12px;background:linear-gradient(160deg,#ff8db8,#d63c78);box-shadow:0 16px 30px rgba(0,0,0,.4)}
 .gift .box::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:22px;background:var(--gold)}
-.gift .lid{position:absolute;bottom:88px;left:-6px;width:162px;height:34px;border-radius:10px;background:linear-gradient(160deg,#ffa8c8,#e34b8a);box-shadow:0 8px 18px rgba(0,0,0,.35);transform-origin:right center;transition:transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.gift .lid{position:absolute;bottom:86px;left:-5px;width:160px;height:32px;border-radius:10px;background:linear-gradient(160deg,#ffa8c8,#e34b8a);box-shadow:0 8px 18px rgba(0,0,0,.35);transform-origin:center bottom;transition:transform .55s cubic-bezier(.2,.9,.3,1.15)}
 .gift .lid::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:22px;background:var(--gold)}
-.gift .bow{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);width:64px;height:34px;transition:.6s}
+.gift .bow{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);width:64px;height:34px;transition:transform .5s ease,opacity .4s ease}
 .gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:30px;height:30px;border:5px solid var(--gold);border-radius:50% 50% 50% 0}
 .gift .bow::before{left:2px;transform:rotate(-18deg)}
 .gift .bow::after{right:2px;transform:rotate(18deg) scaleX(-1)}
-.gift.open .lid{transform:rotate(-24deg) translate(-14px,-16px)}
-.gift.open .bow{transform:translate(-50%,-26px) rotate(-10deg);opacity:0}
+.gift.open .lid{transform:translateY(-30px)}
+.gift.open .bow{transform:translate(-50%,-56px);opacity:0}
 .prizes{margin:22px 0 0;padding:0;list-style:none;width:100%}
 .prizes li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed rgba(255,214,230,.16);font-size:1rem;line-height:1.7;opacity:0;transform:translateY(10px)}
 .prizes li:last-child{border-bottom:0}
@@ -206,14 +206,6 @@ section.blk{padding:54px 0 8px;scroll-margin-top:64px}
 .say.flash{animation:pop .5s ease}
 
 /* المواقع */
-.sites{display:grid;gap:12px}
-.site{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:22px;padding:18px;background:linear-gradient(135deg,rgba(255,246,250,.09),rgba(255,246,250,.035));transition:transform .2s ease,border-color .2s}
-.site:active{transform:scale(.99)}
-.site .row{display:flex;align-items:center;gap:14px}
-.site .ico{flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(255,95,151,.16);border:1px solid rgba(255,95,151,.3)}
-.site h3{font-size:1.16rem;margin:0 0 4px}
-.site p{margin:0;color:var(--dim);font-size:.88rem;line-height:1.7}
-.site .go{margin-right:auto;color:var(--gold);font-size:1.2rem;flex:0 0 auto}
 
 /* ذيل */
 footer{text-align:center;padding:56px 22px 30px;color:var(--dim);font-size:.88rem;line-height:2}
@@ -531,7 +523,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
     <a class="chip" href="#memories">ذكرياتنا</a>
     <a class="chip" href="#heart">قلبك</a>
     <a class="chip" href="#notebook">اكتبيلي</a>
-    <a class="chip" href="#sites">المواقع</a>
   </nav>
 
   <div class="wrap">
@@ -1128,35 +1119,6 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
       </div>
     </section>
 
-    <section class="blk reveal" id="sites">
-      <div class="head">
-        <span class="tag">اللي فات</span>
-        <h2>الحاجات اللي عملتها قبليها</h2>
-        <p>كل واحدة ليها حكايتها.</p>
-      </div>
-      <div class="sites">
-        <a class="site" href="https://yazeededrees248-hue.github.io/for-you-page/">
-          <div class="row">
-            <span class="ico">🎮</span>
-            <div>
-              <h3>صفحتك الأولى</h3>
-              <p>فيها الألعاب، والدفتر اللي بتكتبي فيه، وأغنيتك.</p>
-            </div>
-            <span class="go">←</span>
-          </div>
-        </a>
-        <a class="site" href="https://yazeededrees248-hue.github.io/new-year-2027/">
-          <div class="row">
-            <span class="ico">🎙️</span>
-            <div>
-              <h3>صفحة السنة الجديدة</h3>
-              <p>الرسالة اللي بتتقرا بصوت، لحد آخر كلمة.</p>
-            </div>
-            <span class="go">←</span>
-          </div>
-        </a>
-      </div>
-    </section>
 
   </div>
 
