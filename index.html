@@ -1155,39 +1155,48 @@ var CONFIG = {
   photos: [
     {
       alt: "صورة ١",
-      src: "media/p1.jpg"
+      src: "media/p1.jpg",
+      w: 640, h: 640
     },
     {
       alt: "صورة ٢",
-      src: "media/p2.jpg"
+      src: "media/p2.jpg",
+      w: 800, h: 450
     },
     {
       alt: "صورة ٣",
-      src: "media/p3.jpg"
+      src: "media/p3.jpg",
+      w: 562, h: 1000
     },
     {
       alt: "صورة ٤",
-      src: "media/p4.jpg"
+      src: "media/p4.jpg",
+      w: 450, h: 1000
     },
     {
       alt: "صورة ٥",
-      src: "media/p5.jpg"
+      src: "media/p5.jpg",
+      w: 562, h: 1000
     },
     {
       alt: "صورة ٦",
-      src: "media/p6.jpg"
+      src: "media/p6.jpg",
+      w: 800, h: 446
     },
     {
       alt: "صورة ٧",
-      src: "media/p7.jpg"
+      src: "media/p7.jpg",
+      w: 562, h: 1000
     },
     {
       alt: "صورة ٨",
-      src: "media/p8.jpg"
+      src: "media/p8.jpg",
+      w: 450, h: 1000
     },
     {
       alt: "صورة ٩",
-      src: "media/p9.jpg"
+      src: "media/p9.jpg",
+      w: 562, h: 1000
     }
   ],
 
@@ -1377,6 +1386,7 @@ function buildPhotos(){
       box.className = "phimg";
       var img = document.createElement("img");
       img.src = p.src; img.alt = p.alt || ("صورة " + (i+1));
+      if (p.w && p.h){ img.width = p.w; img.height = p.h; box.style.aspectRatio = p.w + " / " + p.h; }
       img.loading = i < 2 ? "eager" : "lazy";
       img.decoding = "async";
       box.appendChild(img);
