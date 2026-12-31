@@ -450,6 +450,31 @@ textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,135,181,.1
 .scard.tall .stext p{margin:0 0 12px;color:#fff;font-size:.92rem;line-height:1.9}
 .scard.tall .stext p:last-child{margin-bottom:0}
 .scard.tall canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:#c9ced6}
+
+/* لمسات حيّة */
+.magnet{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .2s cubic-bezier(.2,.9,.3,1.2)}
+.magnet:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.955);transition:transform .09s ease}
+.qopt,.tile,.env,.bigheart{transition:transform .18s cubic-bezier(.2,.9,.3,1.5)}
+.qopt:active,.tile:active,.env:active{transform:scale(.955)}
+.chip{transition:transform .16s cubic-bezier(.2,.9,.3,1.6),background .3s ease,color .3s ease}
+.chip:active{transform:scale(.93)}
+#chips{position:relative}
+.chip-pill{position:absolute;left:0;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--rose2));opacity:0;pointer-events:none;z-index:0;transition:transform .34s cubic-bezier(.3,.9,.25,1),width .34s cubic-bezier(.3,.9,.25,1),height .34s ease,opacity .25s ease}
+.chip-pill.on{opacity:.9}
+#chips .chip{position:relative;z-index:1}
+.phimg.skel{background:rgba(255,255,255,.05)}
+.phimg.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.075) 46%,transparent 70%);transform:translateX(-100%);animation:shim 1.15s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.phimg img{transition:opacity .45s ease}
+.phimg.skel img{opacity:0}
+.phimg.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#note{transition:min-height .32s ease,box-shadow .3s ease}
+.noteacts{transition:opacity .3s ease,transform .3s ease;opacity:.65;transform:translateY(3px)}
+#notebook.focused .noteacts{opacity:1;transform:none}
+.sendbtn{position:relative;overflow:hidden}
+.sendbtn .prog{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.22);transition:width .3s ease;pointer-events:none}
+#lightbox{transition:opacity .22s ease}
+.blob{position:fixed;z-index:70;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9dc0,#ff4f8b);opacity:.9}
 </style>
 </head>
 <body>
@@ -2820,5 +2845,148 @@ if (document.readyState === "loading"){ document.addEventListener("DOMContentLoa
   <p class="filmline" id="filmline"></p>
   <button class="filmclose" id="filmclose" type="button">إغلاق</button>
 </div>
+
+<script>
+(function(){
+  var doc = document, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){ return doc.getElementById(id); }
+
+  /* 3 - الزر المغناطيسي */
+  function magnet(el){
+    if (!el || el.dataset.mag || reduce) return;
+    el.dataset.mag = "1"; el.classList.add("magnet");
+    var R = 90;
+    el.addEventListener("pointermove", function(e){
+      var r = el.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.sqrt(dx*dx + dy*dy) || 1, pull = Math.min(1, R / d) * 6;
+      el.style.setProperty("--mx", (dx / d * pull).toFixed(1) + "px");
+      el.style.setProperty("--my", (dy / d * pull).toFixed(1) + "px");
+    });
+    el.addEventListener("pointerleave", function(){ el.style.setProperty("--mx","0px"); el.style.setProperty("--my","0px"); });
+    el.addEventListener("pointercancel", function(){ el.style.setProperty("--mx","0px"); el.style.setProperty("--my","0px"); });
+  }
+
+  /* 4 - الحبة اللي بتتحرك بين التابات */
+  var chips = $("chips"), pill = null;
+  function placePill(){
+    if (!chips || !pill) return;
+    var on = chips.querySelector(".chip.on");
+    if (!on){ pill.classList.remove("on"); return; }
+    var r = on.getBoundingClientRect(), pr = chips.getBoundingClientRect();
+    pill.style.width = r.width + "px";
+    pill.style.height = r.height + "px";
+    pill.style.top = (r.top - pr.top + chips.scrollTop) + "px";
+    pill.style.transform = "translateX(" + (r.left - pr.left + chips.scrollLeft) + "px)";
+    pill.classList.add("on");
+  }
+
+  /* 5 - هيكل عظمي لحد ما الصورة توصل */
+  function skeleton(img){
+    var box = img.parentNode; if (!box || box.dataset.sk) return;
+    box.dataset.sk = "1"; box.classList.add("skel");
+    function done(){ box.classList.remove("skel"); img.classList.add("ready"); }
+    if (img.complete && img.naturalWidth) { done(); return; }
+    img.addEventListener("load", done); img.addEventListener("error", done);
+  }
+
+  function wire(){
+    magnet($("go")); magnet($("startbtn")); magnet($("sendnote"));
+    var cs = doc.querySelectorAll(".cta"); for (var i=0;i<cs.length;i++) magnet(cs[i]);
+
+    chips = $("chips");
+    if (chips && !pill){
+      pill = doc.createElement("span"); pill.className = "chip-pill"; chips.appendChild(pill);
+      new MutationObserver(placePill).observe(chips, {subtree:true, attributes:true, attributeFilter:["class"]});
+      chips.addEventListener("scroll", placePill, {passive:true});
+      window.addEventListener("resize", placePill);
+      setTimeout(placePill, 600);
+    }
+
+    var imgs = doc.querySelectorAll("#grid img");
+    for (var k=0;k<imgs.length;k++) skeleton(imgs[k]);
+    var grid = $("grid");
+    if (grid) new MutationObserver(function(ms){
+      ms.forEach(function(m){ [].forEach.call(m.addedNodes, function(n){
+        if (n.querySelectorAll) [].forEach.call(n.querySelectorAll("img"), skeleton);
+        if (n.tagName === "FIGURE") [].forEach.call(n.querySelectorAll("img"), skeleton);
+      }); });
+    }).observe(grid, {childList:true, subtree:true});
+
+    /* 6 - الزر اللي يبقى هو نفسه شريط تقدم */
+    var send = $("sendnote");
+    if (send && !send.dataset.prog){
+      send.dataset.prog = "1"; send.classList.add("sendbtn");
+      var bar = doc.createElement("span"); bar.className = "prog"; send.insertBefore(bar, send.firstChild);
+      send.addEventListener("click", function(){
+        if (reduce) return;
+        bar.style.width = "0%"; requestAnimationFrame(function(){ bar.style.width = "88%"; });
+        setTimeout(function(){ bar.style.width = "100%"; }, 900);
+        setTimeout(function(){ bar.style.width = "0%"; }, 1700);
+      });
+    }
+
+    /* 8 - الخانة بتتوسع لما تكتب */
+    var note = $("note"), nb = $("notebook");
+    if (note && nb){
+      note.addEventListener("focus", function(){ nb.classList.add("focused"); note.style.minHeight = "190px"; });
+      note.addEventListener("blur", function(){ if (!note.value.trim()){ nb.classList.remove("focused"); note.style.minHeight = ""; } });
+    }
+
+    /* 7 - العارض بيفتح من مكان الصورة نفسها */
+    var lb = $("lightbox");
+    if (lb){
+      doc.addEventListener("click", function(e){
+        var box = e.target.closest ? e.target.closest(".phimg") : null;
+        if (!box) return;
+        var r = box.getBoundingClientRect();
+        lb.style.transformOrigin = ((r.left + r.width/2) / window.innerWidth * 100).toFixed(1) + "% " + ((r.top + r.height/2) / window.innerHeight * 100).toFixed(1) + "%";
+      }, true);
+    }
+
+    /* 10 - قلب سايل */
+    var heart = $("bigheart");
+    if (heart && !heart.dataset.blob){
+      heart.dataset.blob = "1";
+      heart.addEventListener("click", function(){
+        if (reduce) return;
+        var r = heart.getBoundingClientRect();
+        var b = doc.createElement("div"); b.className = "blob";
+        var s = Math.round(r.width * .9);
+        b.style.width = s + "px"; b.style.height = s + "px";
+        b.style.left = (r.left + r.width/2 - s/2) + "px";
+        b.style.top = (r.top + r.height/2 - s/2) + "px";
+        b.style.transform = "scale(.4)";
+        b.style.transition = "transform .55s cubic-bezier(.2,.9,.2,1), opacity .55s ease";
+        doc.body.appendChild(b);
+        requestAnimationFrame(function(){ b.style.transform = "scale(1.5,.8)"; b.style.opacity = "0"; });
+        setTimeout(function(){ if (b.parentNode) b.parentNode.removeChild(b); }, 620);
+      });
+    }
+  }
+
+  /* 9 - الميل مع سرعة السكرول */
+  var last = 0, vel = 0, ticking = false;
+  window.addEventListener("scroll", function(){
+    var y = window.pageYOffset || doc.documentElement.scrollTop;
+    vel = y - last; last = y;
+    if (ticking || reduce) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var t = Math.max(-3.2, Math.min(3.2, vel * .28));
+      var cards = doc.querySelectorAll("#grid .phimg");
+      for (var i=0;i<cards.length;i++){
+        var r = cards[i].getBoundingClientRect();
+        if (r.bottom < -80 || r.top > window.innerHeight + 80) continue;
+        cards[i].style.transform = t ? "perspective(700px) rotateX(" + (-t).toFixed(2) + "deg)" : "";
+      }
+      ticking = false;
+    });
+  }, {passive:true});
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", wire); else wire();
+  setTimeout(wire, 1200);
+})();
+</script>
 </body>
 </html>
